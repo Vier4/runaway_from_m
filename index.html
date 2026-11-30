@@ -14,10 +14,16 @@
 <style>
 #escHud{position:fixed;bottom:calc(120px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:30;padding:8px 14px;border-radius:12px;background:rgba(22,24,32,.88);color:#9ee6a0;font-weight:800;font-size:15px;pointer-events:none}#escHud.warn{color:#ff6b4a;animation:phshake .2s infinite}
 #handBtn{position:fixed;right:calc(24px + env(safe-area-inset-right));bottom:calc(190px + env(safe-area-inset-bottom));z-index:31;width:84px;height:84px;border-radius:50%;font-size:40px;background:rgba(43,178,76,.85);touch-action:none;user-select:none;-webkit-user-select:none}
+#maskView{position:fixed;inset:0;z-index:6;pointer-events:none}#maskView svg{width:100%;height:100%}.mvEye{transform-box:fill-box;transform-origin:center;transition:transform .25s}#maskView.squint .mvEye{transform:scaleY(.38)}.mvRim{fill:rgba(255,255,255,.06);stroke:#e8e8ee;stroke-width:1.2}
+.mvBtns{position:absolute;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:8px;pointer-events:auto}.mvBtns button{padding:8px 12px;border-radius:12px;background:rgba(22,24,32,.85);font-weight:800}
+#lensView{position:fixed;inset:0;z-index:6;pointer-events:none;background:radial-gradient(circle at 50% 50%,transparent 0 30vmin,rgba(40,40,50,.95) 30.5vmin,#0b0b0e 34vmin)}
+#credits{position:fixed;inset:0;z-index:55;background:#07080c;overflow:hidden;color:#f3efe6;text-align:center}#creditsList{position:absolute;left:0;right:0;top:100%}#creditsList.roll{animation:crRoll 19s linear forwards}@keyframes crRoll{to{transform:translateY(-100%) translateY(-100vh)}}
+.cr{margin:0 0 26px}.cr b{display:block;font-family:var(--display);font-size:clamp(18px,3.6vw,30px);color:#ff6b4a}.cr span{display:block;font-size:clamp(16px,3vw,24px);margin-top:4px}
+#creditsJoke{position:absolute;inset:0;display:grid;place-items:center;align-content:center;font-family:var(--display);font-size:clamp(26px,6vw,54px)}#creditsJoke small{font-family:inherit;font-size:.45em;color:#9aa2b4}#creditsJoke[hidden]{display:none}
 #achPop{position:fixed;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:45;min-width:220px;max-width:calc(100vw - 32px);padding:10px 18px;border-radius:14px;background:rgba(22,24,32,.94);border:1px solid #ffd23f;box-shadow:0 10px 30px rgba(0,0,0,.5);text-align:center;color:#fff;pointer-events:none}
 #achPop.show{animation:achIn .45s cubic-bezier(.3,1.5,.6,1)}#achPop b{display:block;font-size:17px;margin-top:2px}@keyframes achIn{from{transform:translate(-50%,-30px);opacity:0}to{transform:translate(-50%,0);opacity:1}}
 .achList{display:flex;flex-direction:column;gap:8px;max-height:54vh;overflow-y:auto;margin-top:6px}.ach{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid transparent}.ach.got{border-color:rgba(255,210,63,.45);background:rgba(255,210,63,.06)}
-.achText b{display:block;margin-bottom:2px;font-size:15px}.achText span{font-size:12.5px;color:var(--muted)}.ach:not(.got) .achBadge{filter:grayscale(1) brightness(.6)}
+.achText b{display:block;margin-bottom:2px;font-size:15px}.achNote{display:block;font-style:italic;font-size:12.5px;color:#ffb3d1;margin:2px 0}.achText span{font-size:12.5px;color:var(--muted)}.ach:not(.got) .achBadge{filter:grayscale(1) brightness(.6)}
 .achBadge{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:28px;background:radial-gradient(circle at 35% 30%,#fff3,transparent 60%),var(--c);border:3px solid #ffd23f;box-shadow:0 4px 14px rgba(0,0,0,.4)}.achBadge.big{width:110px;height:110px;font-size:60px;border-width:5px;margin:4px auto 10px}.achBadge.locked{filter:grayscale(1) brightness(.6)}
 .achCard{text-align:center}.achCard p{text-align:left;line-height:1.45;margin:10px 0 0}.achStatus{font-weight:800;color:#ffd23f}.achHow{padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.05)}
 /* the splash at start: the game's logo, then who made it */
@@ -139,6 +145,8 @@ h1 em{font-style:normal;color:var(--makar)}
 .diff button[aria-pressed="true"]{background:var(--crayon);color:#1b1606;border-color:var(--crayon)}
 .diff button.life{border-color:#5fb0ff}.diff button.life[aria-pressed="true"]{background:#5fb0ff;border-color:#5fb0ff}
 #clock.life{cursor:pointer}
+#cal{padding:5px 10px;font-size:12.5px;font-weight:700;align-self:flex-start;cursor:pointer;pointer-events:auto}
+.calGrid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:6px;text-align:center}.calGrid b{font-size:12px;color:var(--muted)}.calGrid span{position:relative;padding:9px 0;border-radius:9px;background:rgba(255,255,255,.04);font-weight:700}.calGrid .today{background:#ff6b4a;color:#fff}.calGrid .mark{border:1px solid #ffd23f}.calGrid i{position:absolute;top:-6px;right:-4px;font-style:normal;font-size:13px}
 #money{padding:6px 10px;font-weight:800;font-size:14px}
 .days{display:flex;gap:4px;justify-content:center;margin:6px 0 10px}.days span{padding:5px 7px;border-radius:8px;border:1px solid var(--line);font-weight:800;font-size:13px}.days span.today{background:#5fb0ff;color:#0d1b2a;border-color:#5fb0ff}.days span.off{opacity:.65}.sched{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:left;font-size:13px;line-height:1.45}.sched h4{margin:0 0 4px;font-size:14px}.sched div.on h4{color:#5fb0ff}.sched .now{color:#5fb0ff;font-weight:800}.schedNow{font-weight:800;margin-bottom:4px}@media (max-width:520px){.sched{grid-template-columns:1fr}}
 .diffNote{font-size:13px;color:var(--muted);min-height:1.4em;margin:6px 0 18px}
@@ -192,6 +200,7 @@ h1 em{font-style:normal;color:var(--makar)}
 <div class="hud" id="hudTL" hidden>
   <div class="plate" id="lives"></div>
   <div class="plate" id="clock">🕒 23:40</div>
+  <div class="plate" id="cal" title="Календарь">📅</div>
   <div class="plate" id="money" hidden></div>
 </div>
 <div class="hud" id="inv" hidden><div id="invName"></div><div id="invBar"></div></div>
@@ -200,6 +209,12 @@ h1 em{font-style:normal;color:var(--makar)}
 <div class="hud plate" id="prompt" hidden></div>
 <div class="hud plate" id="toast" hidden></div>
 <div id="achPop" hidden></div>
+<div id="lensView" hidden></div>
+<div id="credits" hidden><div id="creditsList"></div><div id="creditsJoke" hidden>Игра не пройдена 😉<br><small>Это прикол! Играем дальше.</small></div></div>
+<div id="maskView" hidden><svg viewBox="0 0 100 60" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><defs><mask id="mvHoles" maskUnits="userSpaceOnUse" x="-500" y="-500" width="1100" height="1060"><rect x="-500" y="-500" width="1100" height="1060" fill="#fff"/><g transform="rotate(14 31 29)"><ellipse class="mvEye" cx="31" cy="29" rx="16" ry="12" fill="#000"/></g><g transform="rotate(-14 69 29)"><ellipse class="mvEye" cx="69" cy="29" rx="16" ry="12" fill="#000"/></g></mask></defs>
+  <rect x="-500" y="-500" width="1100" height="1060" fill="#0b0b0e" mask="url(#mvHoles)"/><g stroke="#2a2a32" stroke-width=".35" fill="none" mask="url(#mvHoles)"><path d="M50 0V60M0 30H100M0 0L100 60M100 0L0 60"/><circle cx="50" cy="30" r="12"/><circle cx="50" cy="30" r="24"/><circle cx="50" cy="30" r="38"/></g>
+  <g transform="rotate(14 31 29)"><ellipse class="mvEye mvRim" cx="31" cy="29" rx="16" ry="12"/></g><g transform="rotate(-14 69 29)"><ellipse class="mvEye mvRim" cx="69" cy="29" rx="16" ry="12"/></g></svg>
+  <div class="mvBtns"><button type="button" id="mvEyes">👁️</button><button type="button" id="mvOff">Снять маску</button></div></div>
 <div id="escHud" hidden></div><button id="handBtn" type="button" hidden>🤝</button>
 <div class="hud plate" id="sub" hidden></div>
 <div class="hud" id="tok" hidden></div>
@@ -245,6 +260,7 @@ h1 em{font-style:normal;color:var(--makar)}
         <button class="play" id="playBtn" type="button">Играть</button>
         <button class="ghost" id="endBtn" type="button">Концовки</button>
         <button class="ghost" id="achBtn" type="button">Достижения</button>
+        <button class="ghost" id="gfxBtn" type="button">Графика</button>
         <button class="ghost" id="timeBtn" type="button">Режим: ночь 🌙</button>
         <button class="ghost" id="adminBtn" type="button" hidden>Админ панель</button>
       </div>
@@ -779,7 +795,7 @@ cp('Круглый коврик');{const rug=new THREE.Mesh(new THREE.CircleGeom
 // My room: wardrobe (hide), bed next to it, desk with a computer, poster, ball, TV on the east wall
 cp('Шкаф');const wardrobe={x0:3.67,x1:4.27,z0:9.95,z1:11.25};
 blk(3.67,4.27,0,2.1,9.95,10.0,M_.wood);blk(3.67,4.27,0,2.1,11.2,11.25,M_.wood);blk(3.67,4.27,2.06,2.1,9.95,11.25,M_.wood);blk(3.67,3.72,0,2.1,9.95,11.25,M_.woodD);
-blk(4.22,4.27,0,2.06,10.0,10.585,M_.wood);blk(4.22,4.27,0,2.06,10.615,11.2,M_.wood);for(const z of [10.5,10.7])blk(4.27,4.3,1.0,1.2,z-.01,z+.01,M_.metal);
+   // (its four doors open: see «Makar's room, more of it»)
 addCol(3.67,4.27,9.95,11.25,{tall:true});
 cp('Кровать');blk(3.67,5.67,0,.42,11.3,12.08,M_.wood,{col:true});blk(3.72,5.64,.42,.55,11.33,12.05,mat(0x3f7fd0));blk(3.75,4.02,.55,.65,11.4,11.98,M_.white);blk(3.67,3.72,.42,.95,11.3,12.08,M_.wood);
 cp('Стол с компьютером');blk(4.6,5.9,.72,.76,13.6,14.13,M_.woodL,{col:true});for(const x of [4.65,5.85])blk(x-.03,x+.03,0,.72,13.65,14.1,M_.woodD);
@@ -1363,8 +1379,8 @@ const schoolRoomAt=(x,z)=>{const f=P.floor||1;if(z<4.1||x>44)return SCHOOL_ROOMS
 function showFloor(f){P.floor=f;for(let i=1;i<=3;i++)SFLOORS[i].visible=i===f;}
 
 const YARD_ROOM={id:'yard',name:'Двор'},STREET_ROOM={id:'street',name:'Улица'},PARK_ROOM={id:'park',name:'Парковка'},RIVER_ROOM={id:'river',name:'Набережная'},CITY_ROOM={id:'city',name:'Город'};
-const baseY=lv=>lv==='yard'?YG:lv==='park'?YP:lv==='river'?YR:lv==='city'?YC:lv==='school'?YS:lv==='bronya'?YB:lv==='egor'?YE:lv==='ehome'?YH:lv==='mhome'?YM:lv==='land'?YL:lv==='shop'?YSH:0;
-const FOG={flat:[0x07080c,10,26],land:[0xd8dfe6,30,60],shop:[0xf2efe6,30,60],yard:[0x0c1020,40,190],park:[0x0c0e11,9,34],river:[0x0b1222,40,260],city:[0x0c1020,60,240],school:[0xeef0e6,30,80],trip:[0xf0a878,80,380],bronya:[0xf4e6cf,40,90],ehome:[0xf2ece0,20,60],mhome:[0xfdeee0,30,90],egor:[0xd8d2c0,30,70],dubai:[0xbcd6ee,300,1400],space:[0x02030a,5000,9000]};
+const baseY=lv=>lv==='yard'?YG:lv==='park'?YP:lv==='river'?YR:lv==='city'?YC:lv==='school'?YS:lv==='bronya'?YB:lv==='egor'?YE:lv==='ehome'?YH:lv==='mhome'?YM:lv==='land'?YL:lv==='uz'?YU:lv==='shop'?YSH:0;
+const FOG={flat:[0x07080c,10,26],land:[0xd8dfe6,30,60],uz:[0xf2d6a8,80,320],spidy:[0x10183a,60,260],shop:[0xf2efe6,30,60],yard:[0x0c1020,40,190],park:[0x0c0e11,9,34],river:[0x0b1222,40,260],city:[0x0c1020,60,240],school:[0xeef0e6,30,80],trip:[0xf0a878,80,380],bronya:[0xf4e6cf,40,90],ehome:[0xf2ece0,20,60],mhome:[0xfdeee0,30,90],egor:[0xd8d2c0,30,70],dubai:[0xbcd6ee,300,1400],space:[0x02030a,5000,9000]};
 /* Dubai, only for the Carlson ending: desert sand, a few low towers and the Burj Khalifa (230 m, tapering,
    with its spire). Far below everything else so it never shows anywhere else. */
 const DUBAI=new THREE.Group();DUBAI.position.y=-1000;DUBAI.visible=false;scene.add(DUBAI);
@@ -1375,9 +1391,9 @@ const BURJ_R=h=>h>=180?Math.max(.4,1.6-(h-180)*.025):16*Math.pow(1-h/205,1.25)+1
  const sp=new THREE.Mesh(new THREE.CylinderGeometry(.35,1.6,50,8),steel);sp.position.y=205;DUBAI.add(sp);
  for(const [x,z,w,h] of [[-120,-60,30,70],[110,-90,26,90],[-180,80,40,55],[150,120,30,60],[60,-200,24,80],[-60,-190,28,65]]){const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,w),mat(0xb8c2cc));b.position.set(x,h/2,z);DUBAI.add(b);}
  const L=new THREE.PointLight(0xfff0d0,1.2,900,1.2);L.position.set(200,300,300);DUBAI.add(L);}
-function setLevel(lv){const [c,n,f]=FOG[lv];scene.fog.color.setHex(c);scene.fog.near=n;scene.fog.far=f;scene.background.setHex(c);YARD.visible=lv==='yard';PARK.visible=lv==='park';RIVER.visible=lv==='river';CITY.visible=lv==='city';SCHOOL.visible=lv==='school';DUBAI.visible=lv==='dubai';SPACE.visible=lv==='space';TRIPG.visible=lv==='trip';BRONYA.visible=lv==='bronya';EGORH.visible=lv==='egor';LANDG.visible=lv==='land';SHOPG.visible=lv==='shop';EHOME.visible=lv==='ehome';MHOME.visible=lv==='mhome';
+function setLevel(lv){const [c,n,f]=FOG[lv];scene.fog.color.setHex(c);scene.fog.near=n;scene.fog.far=f;scene.background.setHex(c);YARD.visible=lv==='yard';PARK.visible=lv==='park';RIVER.visible=lv==='river';CITY.visible=lv==='city';SCHOOL.visible=lv==='school';DUBAI.visible=lv==='dubai';SPACE.visible=lv==='space';TRIPG.visible=lv==='trip';BRONYA.visible=lv==='bronya';EGORH.visible=lv==='egor';LANDG.visible=lv==='land';UZG.visible=lv==='uz';SPIDY.visible=lv==='spidy';SHOPG.visible=lv==='shop';EHOME.visible=lv==='ehome';MHOME.visible=lv==='mhome';
   // by day the sun shines only outside (it would light the flat through the walls), indoors it is just a bit brighter
-  const out=lv==='yard'||lv==='river'||lv==='city';SUN.intensity=lv==='dubai'||lv==='trip'||isDay&&out?.75:0;HEMI.intensity=lv==='trip'||lv==='bronya'||lv==='egor'||lv==='land'||lv==='shop'||lv==='ehome'||lv==='mhome'?1:lv==='school'&&!isDay?.42:lv==='dubai'||lv==='school'?1:lv==='park'?.42:isDay?(out?1.0:.62):lv==='river'?.6:.5;}
+  const out=lv==='yard'||lv==='river'||lv==='city';SUN.intensity=lv==='dubai'||lv==='trip'||isDay&&out?.75:0;HEMI.intensity=lv==='trip'||lv==='bronya'||lv==='egor'||lv==='land'||lv==='uz'||lv==='spidy'||lv==='shop'||lv==='ehome'||lv==='mhome'?1:lv==='school'&&!isDay?.42:lv==='dubai'||lv==='school'?1:lv==='park'?.42:isDay?(out?1.0:.62):lv==='river'?.6:.5;}
 // Each window shows a snapshot of what really lies outside it: the bedrooms look down into the yard.
 function renderWindowViews(list=WINDOWS){
   setLevel('yard');
@@ -1689,10 +1705,11 @@ const LINES={
   door:['Открывай!'],
   stream:['Всем привет, с вами Макар! Ставьте лайки!','Подписывайтесь на канал и жмите колокольчик!','Сегодня челлендж: сможет ли мой брат сбежать из квартиры?','Пишите в чате, где он прячется!','О, донат! Спасибо, бро!','Чат, не спамьте, я всё вижу!','Если наберём тысячу лайков, я съем ведро супа!','Мелкий думает, что я его не слышу. Ха!'],
   poop:['Ммм… тужусь…','Чат, не переключайтесь, я по-быстрому!','Кажется, это был лишний суп…','Тут занято!','Ох… это надолго.'],
+  ps:['Чат, мы с Егором в Роблоксе!','Егор, прыгай за мной!','Ааа, лава! Я упал!','Это самый сложный обби!','PS5 Pro — топ!'],
   tv:['Чат, смотрю мультики, не мешайте!','О, реклама чипсов! Хочу!','Это мой любимый мультик!','Кто взял пульт?!'],
   video:['Чат, смотрим смешные видео!','Ха-ха-ха! Вот это пранк!','Лайк этому видео!','Ещё одно видео — и стримить.'],
   soup:['Ммм, вкусный суп!','Хлюп-хлюп!','Борщ со сметаной — топ!','Ещё ложечку… и ещё одну…','Суп — еда блогеров!'],
-  leave:{bedcheck:'Чат, пойду проверю, что у меня под кроватью.',pet:'Чат, пойду поглажу свою ящерку!',swing:'Чат, я пошёл во двор покачаться на качелях!',walk:'Чат, я пошёл погулять на участок! Ключи возьму с собой.',shop:'Чат, сгоняю на машине в магазин. Ключи с собой!',poop:'Чат, я отойду покакать. Не переключайтесь!',soup:'Так, чат, я пошёл жрать суп. Скоро вернусь!',tv:'Чат, пойду посмотрю телевизор на диване.',video:'Чат, посмотрю видосики на своём телике.',patrol:'Чат, пойду проверю, где там мелкий.'},
+  leave:{bedcheck:'Чат, пойду проверю, что у меня под кроватью.',pet:'Чат, пойду поглажу свою ящерку!',swing:'Чат, я пошёл во двор покачаться на качелях!',walk:'Чат, я пошёл погулять на участок! Ключи возьму с собой.',shop:'Чат, сгоняю на машине в магазин. Ключи с собой!',poop:'Чат, я отойду покакать. Не переключайтесь!',soup:'Так, чат, я пошёл жрать суп. Скоро вернусь!',tv:'Чат, пойду посмотрю телевизор на диване.',ps:'Чат, иду играть в Роблокс на PS5! Сейчас Егору позвоню.',video:'Чат, посмотрю видосики на своём телике.',patrol:'Чат, пойду проверю, где там мелкий.'},
   pet:['Привет, малыш! Кто тут хороший?','Чат, смотрите, какая у меня ящерка!','Ути-пути, какой хвостик!','Только не кусайся, ладно?'],
   back:['Всё, чат, я вернулся!','Ну что, на чём мы остановились?','Я снова в эфире!'],
   yard:['Стой! По лестнице я быстрее лифта!','Со двора ты не убежишь!','Я тебя вижу, мелкий!'],
@@ -2116,8 +2133,7 @@ function psBuy(){
 }
 function psPlay(){
   if(!padHeld()){toast('Сначала возьми джойстик: белый или военный, они лежат на тумбе.',3.5);return;}
-  if(state!=='play')return;state='anim';$('prompt').hidden=true;PS.st='play';const y0=P.yaw;tone(392,.2,'square',.06);toast('Ты играешь в GTA 6 на PlayStation 5 Pro! 🎮',3.5);
-  ANIM={t:0,dur:6,step:t=>{camera.position.set(5.75,1.25,13.55);camera.rotation.set(.04,-Math.PI/2,0);if(Math.random()<.04)tone(180+Math.random()*300,.06,'square',.04);},done:()=>{PS.st='ready';P.yaw=y0;}};
+  if(state!=='play')return;PS.st='play';tone(392,.2,'square',.06);psRaceStart();
 }
 INTER.push({x:6.3,z:13.3,r:1.25,prio:.6,label:()=>PS.st==='dl'?'PS5 Pro: GTA 6 скачивается…':PS.st?'PS5 Pro: играть в GTA 6 🎮':'Включить PlayStation 5 Pro 🎮',act:psMenu});
 // traffic on the street beyond the yard: you watch it drive past from the bedroom windows (their views are redrawn
@@ -2130,6 +2146,9 @@ function updateTraffic(dt){
   const near=WINDOWS.filter(W=>hyp(W.x-P.x,(W.side==='+z'?0:14.2)-P.z)<5);if(near.length)renderWindowViews(near);
 }
 function updatePS(dt,time){
+  updateFestive(dt,time);
+  updateRoom(dt,time);updateUzWait();updateRbx(dt,time);
+  updateGraphics(dt,time);updateWatch(dt);updatePSRace(dt,time);
   updateRiverLife(dt,time);
   updateEscape(dt);
   updateSecrets(dt,time);
@@ -3284,7 +3303,7 @@ function resetLab(){
   for(const g of WR.pivots)scene.remove(g);for(const [o,v] of WR.hid)o.visible=v;
   Object.assign(WR,{pieces:[],saved:[],pivots:[],hid:[]});WRECK_G.visible=false;MK.head.rotation.z=0;
   if(LAB.st)labStop();
-  resetSwap();resetFamily();resetFriends();resetTrip();resetFart();resetPS();resetSecrets();resetEscape();resetGeckoStream();
+  resetSwap();resetFamily();resetFriends();resetTrip();resetFart();resetPS();resetSecrets();resetEscape();resetGeckoStream();resetMask();resetGraphics();if(PSR.on)psRaceEnd();resetRoom();resetUz();resetFestive();
 }
 /* ---------- ending: you take Makar's place ----------
    While he sleeps you lock him in his wardrobe, put on everything he wears and go to his lessons in his place.
@@ -3440,7 +3459,7 @@ function frWanted(f,n){
 function frArrive(f){
   const n=f.n,invited=LIFE.min<f.until;f.st='in';f.path=[];f.idleT=0;scene.add(n.m.g);Object.assign(n,{x:4.4,z:7.07,face:Math.PI/2,spd:0,stun:0,hold:0,cheekT:0});
   if(P.lv!=='flat')return;
-  sfx.door(4.97,7.07);toast(`Дзынь! К Макару пришёл ${f.name}.`,3.5);say(invited?`Ого! ${f.name}?! Я тебя не звал! Кто тебя позвал? Чат, вот это сюрприз!`:`О, ${f.name} пришёл! Чат, ко мне друг пришёл!`,3.5);
+  sfx.door(4.97,7.07);toast(`Дзынь! К Макару пришёл ${f.name}.`,3.5);if(n===EGOR)egorGift();say(invited?`Ого! ${f.name}?! Я тебя не звал! Кто тебя позвал? Чат, вот это сюрприз!`:`О, ${f.name} пришёл! Чат, ко мне друг пришёл!`,3.5);
 }
 function frGone(f){f.st='out';f.path=[];f.n.m.g.visible=false;SCHOOL.add(f.n.m.g);f.n.key='';}
 function frWalk(f,dt){
@@ -3448,6 +3467,20 @@ function frWalk(f,dt){
   const p=f.path[0];if(p.door&&!p.door.open&&hyp(p.door.center.x-n.x,p.door.center.z-n.z)<1.05)toggleDoor(p.door,'makar');moveTo(n,p.x,p.z,2.1,dt);return false;
 }
 function frHeart(x,z){const h=new THREE.Sprite(new THREE.SpriteMaterial({map:HEART,transparent:true,depthWrite:false}));h.scale.set(.28,.28,1);h.position.set(x+(Math.random()-.5)*.8,1.2+Math.random()*.4,z+(Math.random()-.5)*.5);scene.add(h);FR.hearts.push({s:h,t:0});}
+/* Friends don't stay in Makar's room: they go and wash their hands, raid the fridge, knock things over, bother the
+   sisters and say hello to the parents. */
+const FR_TRIPS=[{x:1.25,z:7.3,act:'wash'},{x:5.75,z:4.8,act:'wash'},{x:5.0,z:3.4,act:'fridge'},{x:2.1,z:3.4,act:'smash'},{x:4.4,z:6.6,act:'smash'},{x:5.0,z:12.4,act:'smash'},{x:2.2,z:10.0,act:'sis'},{x:7.7,z:10.1,act:'parents'}];
+function frAct(f,act){
+  const n=f.n,home=P.lv==='flat',near=hyp(P.x-n.x,P.z-n.z)<9;if(!home)return;n.hold=2;
+  if(act==='wash'){if(near){kidSay(n,pick(['Мою руки! А то мама Макара заругается.','Буль-буль! Какая холодная вода!','Мыло пахнет клубникой!']));nz(.12,1800,1.6,0,0,'bandpass');}return;}
+  if(act==='fridge'){if(near)kidSay(n,pick(['Ого, сколько всего в холодильнике! Я возьму сок.','Борщ! Можно ложечку?','А чипсы есть?']));return;}
+  if(act==='sis'){const s=SIS.L.find(s=>s.g.visible&&s.mode!=='sleep');if(near)kidSay(n,pick(['Привет! Можно к вам в эфир?','Сестрёнки, передайте привет вашему чату!']));if(s)setTimeout(()=>{if(P.lv==='flat')talkSis(s,pick(['Мальчишки, не мешайте эфиру!','Чат, это друзья Макара! Помашите им!','Уходите, у нас прямой эфир!']));},2400);return;}
+  if(act==='parents'){if(!PARENTS.g.visible)return;const mom=Math.random()<.5;if(near)kidSay(n,'Здравствуйте! А можно у вас ещё посидеть?');setTimeout(()=>{if(P.lv==='flat')talkAs(mom?'МАМА':'ПАПА',mom?'Здравствуй! Только не шумите, пожалуйста.':'Сидите, сидите. Только ничего не ломайте!',{female:mom,pitch:mom?1.05:.75});},2400);return;}
+  // smash: knock the nearest small thing onto the floor
+  let best=null,bd=3;for(const pk of PICKS){if(!pk.prop||pk.held||pk.eaten||pk.lv!=='flat'||pk.cols.length)continue;const d=hyp(pk.cx-n.x,pk.cz-n.z);if(d<bd){bd=d;best=pk;}}
+  if(!best)return;const b=boxOf(best.obj),dx=(Math.random()-.5)*.6,dz=(Math.random()-.5)*.6,dy=.005-b.min.y;best.obj.position.x+=dx;best.obj.position.y+=dy;best.obj.position.z+=dz;best.off.x+=dx;best.off.y+=dy;best.off.z+=dz;centerPick(best);
+  nz(.25,900,.3,0,0,'bandpass');if(near)kidSay(n,pick(['Ой! Я нечаянно!','Бам! Хи-хи!','Это не я!','Упс…']));if(MS.lv==='flat'&&!MS.away&&MS.state!=='sleep')setTimeout(()=>{if(P.lv==='flat')say('Эй! Не ломайте мне квартиру!',2.6);},1800);
+}
 function updateFriends(dt){
   const now=lifeNow(),home=P.lv==='flat';
   for(const h of FR.hearts){h.t+=dt;h.s.position.y+=dt*.6;h.s.material.opacity=1-h.t/1.4;if(h.t>1.4)scene.remove(h.s);}FR.hearts=FR.hearts.filter(h=>h.t<=1.4);
@@ -3458,12 +3491,13 @@ function updateFriends(dt){
     n.m.g.visible=home;if(!home||FR.game)continue;
     if(frWalk(f,dt)){
       if(f.st==='leave'){sfx.door(4.97,7.07);frGone(f);continue;}
-      if((f.idleT-=dt)<=0){f.idleT=7+Math.random()*9;const [x,z]=FR_SPOTS[(Math.random()*FR_SPOTS.length)|0];f.path=buildPath(n.x,n.z,x+(n===EGOR?.1:-.1),z);}
+      if(f.act){frAct(f,f.act);f.act=null;f.idleT=Math.max(f.idleT,4);}
+      if((f.idleT-=dt)<=0){f.idleT=7+Math.random()*9;if(Math.random()<.6){const T=pick(FR_TRIPS);f.act=T.act;f.path=buildPath(n.x,n.z,T.x+(n===EGOR?.15:-.15),T.z);}else{const [x,z]=FR_SPOTS[(Math.random()*FR_SPOTS.length)|0];f.path=buildPath(n.x,n.z,x+(n===EGOR?.1:-.1),z);}}
       else if(MS.lv==='flat')n.face+=clamp(angDiff(Math.atan2(MS.x-n.x,MS.z-n.z),n.face),-5*dt,5*dt);}
     poseKid(n,dt,false);
   }
   const [e,m]=FR.L;
-  if(!FR.game&&home&&e.st==='in'&&m.st==='in'&&MS.lv==='flat'&&!MS.away&&MS.state!=='sleep'&&(FR.gameT-=dt)<=0){const r=roomAt(MS.x,MS.z);if(r&&r.id==='mine'){standUp();MS.state='friends';MS.path=[];FR.game={t:0,i:0,puffT:0};e.path=[];m.path=[];}}
+  if(!FR.game&&home&&e.st==='in'&&m.st==='in'&&MS.lv==='flat'&&!MS.away&&MS.state!=='sleep'&&(FR.gameT-=dt)<=0){const r=roomAt(MS.x,MS.z);if(r&&r.id==='mine'){standUp();MS.state='friends';MS.path=[];FR.game={t:0,i:0,puffT:0};e.path=[];m.path=[];e.act=m.act=null;}}
 }
 const FR_LINES=[[.3,EGOR,'Смотри, Матвей! Хватай его, Макар!'],[2.5,MATVEY,'Ай-ай-ай! Мои щёчки! Хи-хи-хи!'],[5,null,'Чат, смотрите! Мы жамкаем Матвея!'],[7.3,MATVEY,'Ну всё, держитесь! Драка!'],[9.2,EGOR,'Ха-ха! Получай!'],[11.2,null,'Всё, всё, мир! Обнимашки!'],[12.9,MATVEY,'Мир! Это же наша игра!']];
 function updateFrGame(dt){
@@ -4340,6 +4374,12 @@ const ACHS=[{id:'spider',icon:'🕷️',c:'#3a3d48',title:'Нашёл секре
   {id:'mantis',icon:'🦗',c:'#3f9a4a',title:'Узнал прошлое богомола',about:'В квартире лежит старая фотография богомола на травинке. Кто её сделал и почему она тут, никто не знает. А на обороте кто-то написал от руки: «Помню тебя, друг».',hint:'Найди в квартире фотографию богомола, рассмотри её и переверни.'},
   {id:'stalker',icon:'🚗',c:'#7a1fa8',title:'Сталкер?',about:'Ночью Егор и Матвей едут с тобой громить дом Макара. Но если привезти их совсем не туда, они заорут на всю улицу: «Ты куда нас отвёз?!»',hint:'Ночью отвези Егора и Матвея куда-нибудь не туда, а не к дому Макара.'},
   {id:'gazan',icon:'🤟',c:'#d8201c',title:'Хочу быть как Газан, такой же хулиган',about:'На большой набережной у моста стоит Газан в чёрной толстовке и красной кепке. Один жест 6-7, и он орёт так, что приезжает полиция.',hint:'Найди Газана на набережной и покажи ему жест 6-7.'},
+  {id:'spiderman',icon:'🕸️',c:'#16161c',title:'Спайдермен',about:'По номеру 0677822 продают маску Человека-паука в чёрной расцветке. Её приносят в фирменной коробке с паутиной. В маске можно вылезти в окно на 18 этаже и ползать по стене дома.',hint:'Закажи маску по номеру 0677822, надень её, вылези в окно, собери 6 паутинок на стене дома и залезь на крышу.'},
+  {id:'watcher',icon:'👀',c:'#2f6fd6',title:'Понаблюдал за жизнью Макара',about:'У Макара целая жизнь: он спит с дракончиком, ездит в школу, стримит, ест суп, смотрит телевизор и видео. Если просто ходить рядом и смотреть, можно увидеть её всю.',hint:'В режиме «Жизнь Макара» хотя бы один полный день наблюдай за Макаром: побудь рядом, пока он занят разными делами (минимум четырьмя, в сумме 4 часа игрового времени).'},
+  {id:'gnome',icon:'🔌',c:'#5a6070',title:'Ты гном?',about:'У PlayStation 5 Pro в комнате Макара отключён провод. Подключишь его, и Макар заорёт на всю квартиру.',hint:'Подойди к PS5 в комнате Макара и подключи провод.'},
+  {id:'backpack',icon:'🎒',c:'#2fa04a',title:'Рюкзак',about:'Через три недели в «Жизни Макара» Матвей уезжает в Узбекистан. Но вы не отпустите его одного: «Мы рюкзаки!» Потом брейк-данс на площади, родители, самолёт Брони из Дубая и титры. Только игра на этом не кончается.',hint:'В режиме «Жизнь Макара» проживи три недели. Когда Матвей будет ждать такси у подъезда Макара в городе, запрыгни на него.'},
+  {id:'dumpling',icon:'🥟',c:'#ff6fa8',title:'Егор прорвал розовый антистресс',note:'(основано на реальных событиях)',about:'Егор подарил Макару розовый антистресс-дамплинг. А потом взял его помять… и помял слишком сильно.',hint:'Когда Егор в гостях у Макара, дай ему помять розовый антистресс-дамплинг.'},
+  {id:'birthday',icon:'🎂',c:'#f06aa0',title:'С днём рождения, Макар!',about:'4 декабря у Макара день рождения. В квартире шарики, растяжка и торт со свечками, а Макар весь день рассказывает чату, что сегодня его день.',hint:'В «Жизни Макара» дождись 4 декабря (это пятница первой недели) и поздравь Макара. В других режимах это получится, если сегодня по-настоящему 4 декабря.'},
   {id:'pugerim',icon:'🤗',c:'#ff9f43',title:'Пугерим',about:'Матвей любит обнимашки. Обними его и начни приседать: он сначала удивится, а потом начнёт приседать вместе с тобой.',hint:'Обними Матвея и поприседай вместе с ним.'}];
 let gotAch={};try{gotAch=JSON.parse(localStorage.getItem('makar-ach')||'{}')||{};}catch(e){}
 const achCount=()=>ACHS.filter(a=>gotAch[a.id]).length;
@@ -4352,17 +4392,17 @@ function achieve(id){
 function showAchievements(back){
   const body=el('div','achList');
   for(const a of ACHS){const got=gotAch[a.id],r=el('button','ach'+(got?' got':''));r.type='button';const b=el('div','achBadge',a.icon);b.style.setProperty('--c',a.c);r.appendChild(b);
-    const t=el('div','achText');t.appendChild(el('b',null,a.title));t.appendChild(el('span',null,got?'Получено '+new Date(got).toLocaleDateString('ru-RU'):'Ещё не получено'));r.appendChild(t);
+    const t=el('div','achText');t.appendChild(el('b',null,a.title));if(a.note)t.appendChild(el('i','achNote',a.note));t.appendChild(el('span',null,got?'Получено '+new Date(got).toLocaleDateString('ru-RU'):'Ещё не получено'));r.appendChild(t);
     r.addEventListener('click',()=>showAchievement(a,()=>showAchievements(back)));body.appendChild(r);}
   panel('Достижения',`Получено: ${achCount()} из ${ACHS.length}. Нажми на достижение, чтобы прочитать про него всё.`,[['Назад',back||showMenu]],body);
 }
 function showAchievement(a,back){
   const got=gotAch[a.id],body=el('div','achCard');const b=el('div','achBadge big',a.icon);b.style.setProperty('--c',a.c);if(!got)b.classList.add('locked');body.appendChild(b);
   body.appendChild(el('div','achStatus',got?'🏆 Получено '+new Date(got).toLocaleString('ru-RU',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}):'🔒 Ещё не получено'));
-  body.appendChild(el('p',null,a.about));const h=el('p','achHow');h.appendChild(el('b',null,'Как получить: '));h.appendChild(document.createTextNode(a.hint));body.appendChild(h);
+  if(a.note)body.appendChild(el('div','achNote',a.note));body.appendChild(el('p',null,a.about));const h=el('p','achHow');h.appendChild(el('b',null,'Как получить: '));h.appendChild(document.createTextNode(a.hint));body.appendChild(h);
   panel(a.title,'',[['Назад',back]],body);
 }
-const lvGroup=(lv,f)=>lv==='school'?SFLOORS[f]:{flat:scene,park:PARK,river:RIVER,yard:YARD,ehome:EHOME,mhome:MHOME,land:LANDG,shop:SHOPG}[lv];
+const lvGroup=(lv,f)=>lv==='school'?SFLOORS[f]:{flat:scene,park:PARK,river:RIVER,yard:YARD,ehome:EHOME,mhome:MHOME,land:LANDG,shop:SHOPG,egor:EGORH,city:CITY}[lv];
 // the secret spider: small and black; each game it sits in just one of these places
 const SPIDER_SPOTS=[['flat',0,5.0,13.95],['flat',0,3.8,12.7],['flat',0,10.25,13.95],['flat',0,7.1,8.75],['flat',0,.25,.3],['flat',0,.3,13.9],['school',3,.35,12.7],['school',1,-10.6,12.6],['school',2,43.5,.3],
   ['park',0,9.1,4.0],['yard',0,ENTR.x+1.1,ENTR.z+.6],['river',0,-29,7.6],['ehome',0,13.5,4.6],['mhome',0,2,2],['land',0,7.6,5.6],['shop',0,.8,7.5]];
@@ -4370,8 +4410,18 @@ const SP={lv:'flat',f:0,x:0,z:0,caught:false},SPIDER=new THREE.Group();
 {const k=mat(0x0b0b0e,{shininess:70,specular:0x555555});sph(0,.06,.07,.06,k,{parent:SPIDER,seg:12});sph(0,.05,-.03,.04,k,{parent:SPIDER,seg:10});for(const s of [-1,1])sph(s*.016,.065,-.065,.008,basic(0xd8201c),{parent:SPIDER,seg:6});
  for(const s of [-1,1])for(let i=0;i<4;i++){const l=blk(-.075,.075,-.005,.005,-.005,.005,k,{parent:SPIDER});l.position.set(s*.075,.04,-.05+i*.035);l.rotation.set(0,(i-1.5)*.35*s,s*.5);}
  SPIDER.scale.setScalar(1.3);}
-function placeSpider(){const [lv,f,x,z]=pick(SPIDER_SPOTS);Object.assign(SP,{lv,f,x,z,caught:false});lvGroup(lv,f).add(SPIDER);SPIDER.position.set(x,.004,z);SPIDER.rotation.y=Math.random()*6.28;SPIDER.visible=true;}
-INTER.push({get lv(){return SP.lv;},get floor(){return SP.lv==='school'?SP.f:0;},get x(){return SP.x;},get z(){return SP.z;},r:1.3,prio:1.2,on:()=>!SP.caught,label:()=>'Поймать паука 🕷️',
+// and many more, found once: a few corners of every room in the flat, under every bed, every school room, the cars in
+// the parking, Matvey's and Egor's homes, the shop, the town, now and then a landing on some floor of the building
+function moreSpiderSpots(){
+  if(SPIDER_SPOTS.more)return;SPIDER_SPOTS.more=true;const L=SPIDER_SPOTS;
+  for(const R of ROOMS)if(R.apt)for(const [x,z] of [[R.x0+.3,R.z0+.3],[R.x1-.3,R.z1-.3],[R.x0+.3,R.z1-.3]])L.push(['flat',0,x,z]);
+  const b=new THREE.Box3(),c=new THREE.Vector3();for(const name of ['Кровать','Двуспальная кровать','Розовая кровать','Сиреневая кровать']){const t=TPL.find(t=>t.name===name);if(!t)continue;b.makeEmpty();for(const m of t.meshes)b.expandByObject(m);b.getCenter(c);L.push(['flat',0,c.x,c.z,.004,'bed']);}
+  for(let f=1;f<=3;f++)for(let i=-1;i<4;i++)L.push(['school',f,i*11+10.4,12.6]);
+  L.push(['park',0,.5,8.3,.62,'car'],['park',0,-3.5,8.3,.62,'car'],['park',0,8.2,5.2],['city',0,25,19.6],['city',0,15,19.5],['city',0,-22,-13.2],['mhome',0,8.4,1.4],['mhome',0,28,12],['mhome',0,20,3],
+    ['ehome',0,1.2,1.2],['ehome',0,5,6],['shop',0,9.6,.4],['shop',0,5,.8],['river',0,-90,7.5],['river',0,60,7.8],['yard',0,2,20],['egor',0,7.6,4.6],['land',-1,.4,.4],['land',-1,7.6,.4],['flat',0,3.97,10.6,.9,'wardrobe']);
+}
+function placeSpider(){moreSpiderSpots();let [lv,f,x,z,y,where]=pick(SPIDER_SPOTS);if(lv==='land'&&f<0)f=2+Math.floor(Math.random()*16);Object.assign(SP,{lv,f,x,z,where,caught:false});lvGroup(lv,f).add(SPIDER);SPIDER.position.set(x,y||.004,z);SPIDER.rotation.y=Math.random()*6.28;SPIDER.visible=true;}
+INTER.push({get lv(){return SP.lv;},get floor(){return SP.lv==='school'?SP.f:0;},get x(){return SP.x;},get z(){return SP.z;},r:1.3,prio:1.2,on:()=>!SP.caught&&(SP.lv!=='land'||LAND.floor===SP.f)&&(SP.where!=='wardrobe'||WARD.open>.5),label:()=>SP.where==='bed'?'Заглянуть под кровать… там паук! 🕷️':SP.where==='car'?'В машине сидит паук! Поймать 🕷️':'Поймать паука 🕷️',
   act:()=>{SP.caught=true;SPIDER.visible=false;nz(.05,3000,.1);toast('🕷️ Это был секретный паук! Ты его нашёл.',3.5);achieve('spider');}});
 // the mantis photo, somewhere in the flat; on the back someone wrote «Помню тебя, друг»
 const mantisFront=()=>{const c=document.createElement('canvas');c.width=420;c.height=300;const g=c.getContext('2d');const r=g.createLinearGradient(0,0,0,c.height);r.addColorStop(0,'#cfe8b0');r.addColorStop(1,'#7fae5a');g.fillStyle=r;g.fillRect(0,0,c.width,c.height);
@@ -4384,13 +4434,14 @@ const mantisBack=()=>{const c=document.createElement('canvas');c.width=420;c.hei
 const MANTIS_SPOTS=[[4.05,11.95],[10.2,8.85],[.45,13.8],[2.0,3.9]];
 const MANTIS={x:0,z:0,mesh:new THREE.Mesh(new THREE.BoxGeometry(.17,.004,.12),[mat(0xffffff),mat(0xffffff),new THREE.MeshPhongMaterial({map:new THREE.TextureLoader().load(mantisFront())}),mat(0xf4efe2),mat(0xffffff),mat(0xffffff)])};
 scene.add(MANTIS.mesh);
-function placeMantis(){const [x,z]=pick(MANTIS_SPOTS);Object.assign(MANTIS,{x,z});MANTIS.mesh.position.set(x,.005,z);MANTIS.mesh.rotation.y=Math.random()*6.28;}
+function placeMantis(){moreSpiderSpots();let lv='flat',f=0,x,z;if(Math.random()<.35)[x,z]=pick(MANTIS_SPOTS);else{let sp;do sp=pick(SPIDER_SPOTS);while(sp[5]==='car'||sp[5]==='wardrobe');[lv,f,x,z]=sp;if(lv==='land'&&f<0)f=2+Math.floor(Math.random()*16);}
+  Object.assign(MANTIS,{x,z,lv,f});lvGroup(lv,f).add(MANTIS.mesh);MANTIS.mesh.position.set(x,.005,z);MANTIS.mesh.rotation.y=Math.random()*6.28;}
 function lookMantis(back){
   state='kid';unlock();showHUD(false);const img=document.createElement('img');img.src=back?mantisBack():mantisFront();img.style.cssText='width:100%;border-radius:10px;display:block';
   if(back){achieve('mantis');panel('Фотография богомола','На обратной стороне что-то написано от руки…',[['Положить на место',startPlay]],img);}
   else panel('Фотография богомола','Старая фотография: богомол сидит на травинке. Кажется, на обороте что-то есть.',[['Перевернуть 🔄',()=>lookMantis(true)],['Положить на место',startPlay,'ghost']],img);
 }
-INTER.push({get x(){return MANTIS.x;},get z(){return MANTIS.z;},r:1.1,prio:.8,label:()=>'Рассмотреть фотографию 🖼️',act:()=>{if(state==='play')lookMantis(false);}});
+INTER.push({get lv(){return MANTIS.lv||'flat';},get floor(){return MANTIS.lv==='school'?MANTIS.f:0;},on:()=>MANTIS.lv!=='land'||LAND.floor===MANTIS.f,get x(){return MANTIS.x;},get z(){return MANTIS.z;},r:1.1,prio:.8,label:()=>'Рассмотреть фотографию 🖼️',act:()=>{if(state==='play')lookMantis(false);}});
 // «Пугерим»: hug Matvey and squat; after a moment he squats along with you
 function pugerim(n){
   if(state!=='play')return;state='anim';$('prompt').hidden=true;n.pug=true;n.face=Math.atan2(P.x-n.x,P.z-n.z);n.spd=0;kidSay(n,'Ой, обнимашки! А теперь приседаем вместе!');
@@ -4417,7 +4468,7 @@ function updateZalob(dt){
   else{const st=Math.min(d,3.9*dt),o={x:n.x+(P.x-n.x)/d*st,z:n.z+(P.z-n.z)/d*st,lv:P.lv};collide(o,.16);n.face=Math.atan2(P.x-n.x,P.z-n.z);n.spd=hyp(o.x-n.x,o.z-n.z)/dt;n.x=o.x;n.z=o.z;}poseKid(n,dt,false);
   n.m.armL.rotation.x=n.m.armR.rotation.x=-1.4+Math.sin(ZL.t*12)*.3;
 }
-function updateSecrets(dt,time){if(SPIDER.visible&&P.lv===SP.lv)SPIDER.position.x=SP.x+Math.sin(time*1.1)*.06;updateZalob(dt);}
+function updateSecrets(dt,time){SPIDER.visible=!SP.caught&&(SP.lv!=='land'||LAND.floor===SP.f)&&(SP.where!=='wardrobe'||WARD.open>.5);if(SPIDER.visible&&P.lv===SP.lv&&SP.where!=='car')SPIDER.position.x=SP.x+Math.sin(time*1.1)*.06;updateZalob(dt);}
 function resetSecrets(){placeSpider();placeMantis();if(ZL.n)zalobStop();for(const n of [EGOR,MATVEY,MHM,EFAM.egor])n.pug=n.zalob=false;}
 
 /* ---------- ending 22: «Ящерка-блогер» ----------
@@ -4458,6 +4509,370 @@ function updGeckoStream(dt,t){
 const deskFree=()=>!(MS.lv==='flat'&&!MS.away&&MS.state==='sit'&&MS.seat===SEATS.desk);
 INTER.push({x:5.2,z:12.9,r:1.2,prio:1.5,on:()=>GECKO.mode==='held'&&deskFree(),label:()=>'Посадить ящерку за компьютер и включить стрим 🦎🎥',act:()=>{if(state==='play')startCut(GECKO_SCRIPT,updGeckoStream);}});
 function resetGeckoStream(){if(roomTV.on==='gecko')psScreen(false);}
+
+/* ---------- ending 23: «Спайдермен» ----------
+   0677822 on any phone orders a black spider-hero mask. It comes in a box by the front door; put it on and the
+   screen looks out through its lenses (G squints the eyes). At any window you can then climb out: a little game
+   on the wall of Makar's house, crawling and leaping about, picking up 6 webs, then up onto the roof. */
+const MASK={st:'',on:false,squint:false};
+const BOXTEX=ctex(256,256,(g,W,H)=>{g.fillStyle='#111';g.fillRect(0,0,W,H);g.strokeStyle='#d8201c';g.lineWidth=3;for(let a=0;a<12;a++){g.beginPath();g.moveTo(W/2,H/2);g.lineTo(W/2+Math.cos(a*.52)*200,H/2+Math.sin(a*.52)*200);g.stroke();}
+  for(let r=30;r<200;r+=34){g.beginPath();for(let a=0;a<=12;a++){const x=W/2+Math.cos(a*.52)*r,y=H/2+Math.sin(a*.52)*r;a?g.lineTo(x,y):g.moveTo(x,y);}g.stroke();}
+  g.fillStyle='#fff';g.font='bold 30px Arial';g.textAlign='center';g.fillText('МАСКА',W/2,40);g.fillStyle='#d8201c';g.font='bold 20px Arial';g.fillText('ЧЕЛОВЕК-ПАУК · BLACK',W/2,H-20);
+  g.fillStyle='#fff';g.beginPath();g.ellipse(W/2-40,H/2,30,40,.4,0,7);g.ellipse(W/2+40,H/2,30,40,-.4,0,7);g.fill();},false);
+const MASK_BOX=new THREE.Mesh(new THREE.BoxGeometry(.42,.32,.32),[mat(0xd8201c),mat(0xd8201c),mat(0x111111),mat(0x111111),new THREE.MeshPhongMaterial({map:BOXTEX,shininess:60}),new THREE.MeshPhongMaterial({map:BOXTEX,shininess:60})]);
+MASK_BOX.position.set(4.6,.16,6.75);MASK_BOX.visible=false;scene.add(MASK_BOX);
+function maskCall(){
+  phBusy=true;$('phBody').classList.add('calling');const sc=$('phScreen');sc.innerHTML='';sc.appendChild(el('div','gz','Маски-Шоп'));sc.appendChild(el('div','label','Звонок… 0677822'));for(let i=0;i<3;i++)tone(440,.35,'sine',.08,0,i*.8);
+  const T=(ms,g)=>setTimeout(()=>{if(state==='phone')g();},ms);
+  T(2300,()=>{sc.appendChild(el('div',null,'🕷️'));if(MASK.st){phSay('Ваша маска уже у вас! Посмотрите у входной двери.');T(5200,closePhone);return;}
+    phSay('Здравствуйте! Это Маски-Шоп. Есть маска Человека-паука в чёрной расцветке, в фирменной упаковке. Заказываем?');
+    const row=el('div','phAns');for(const [t,yes] of [['Да! Хочу маску Человека-паука',true],['Нет, спасибо',false]]){const b=el('button',null,t);b.type='button';
+      b.addEventListener('click',()=>{row.remove();phSay(t,true);if(!yes){T(2000,()=>phSay('Хорошо! Звоните ещё.'));T(4600,closePhone);return;}
+        T(2200,()=>phSay('Отлично! Курьер уже несёт её к вам. Посылка будет у входной двери!'));T(6400,()=>{closePhone();MASK.st='box';MASK_BOX.visible=true;sfx.door(4.97,7.07);toast('Дзынь! Курьер оставил у входной двери посылку с маской 🕷️',4);});});row.appendChild(b);}
+    phBusy=false;sc.appendChild(row);});
+}
+function wearMask(on){MASK.on=on;MASK.squint=false;$('maskView').hidden=!on;$('maskView').classList.remove('squint');if(on){tone(260,.2,'triangle',.08,180);toast(isPhone?'Ты в маске! Кнопка 👁️ двигает глазами. Подойди к окну — и вперёд, по стенам!':'Ты в маске! V — двигать глазами, K — снять или надеть маску. Подойди к окну — и вперёд, по стенам!',5);}}
+function maskEyes(){if(!MASK.on)return;MASK.squint=!MASK.squint;$('maskView').classList.toggle('squint',MASK.squint);tone(MASK.squint?520:700,.06,'sine',.05);}
+INTER.push({x:4.6,z:6.75,r:1.1,prio:1,on:()=>MASK.st==='box',label:()=>'Распаковать посылку 📦🕷️',act:()=>{if(state!=='play')return;state='kid';unlock();showHUD(false);MASK.st='have';MASK_BOX.visible=false;
+  const img=document.createElement('img');img.src=BOXTEX.image.toDataURL();img.style.cssText='width:60%;display:block;margin:0 auto;border-radius:12px';
+  panel('Маска Человека-паука','Чёрная коробка с паутиной и окошком, а внутри мягкая чёрная маска с белыми глазами. Глаза у неё двигаются!',[['Надеть маску 🕷️',()=>{startPlay();wearMask(true);}],['Пока не надевать',startPlay,'ghost']],img);}});
+for(const W of WINDOWS){const r=NORM_ROT[W.side];INTER.push({x:W.x+Math.sin(r)*.75,z:W.z+Math.cos(r)*.75,r:1.1,prio:2,on:()=>MASK.on,label:()=>'Вылезти в окно, как Человек-паук 🕸️',act:startSpidy});}
+// the wall of Makar's house, outside his window, 18 floors up
+const YSP=-3900,SPIDY=new THREE.Group();SPIDY.position.y=YSP;SPIDY.visible=false;scene.add(SPIDY);
+const SPY={x:0,y:51,vy:0,webs:[],got:0,t:0,kid:null};
+{const wall=mat(0xd9cbb6),win=[],sill=[];blk(-22,22,0,56,-.6,0,wall,{parent:SPIDY});blk(-22.5,22.5,56,56.6,-6,.3,mat(0x5a5650),{parent:SPIDY});
+ for(let x=-19;x<=19;x+=3.2)for(let y=3;y<55;y+=3){win.push([x-.65,x+.65,y,y+1.4,0,.02,(x*7+y*3)%5<1?0xffd98a:0x2a3442]);sill.push([x-.8,x+.8,y-.12,y,0,.18]);}
+ instBoxes(SPIDY,win,basic(0xffffff));instBoxes(SPIDY,sill,mat(0xbfb3a0));
+ const ground=new THREE.Mesh(new THREE.PlaneGeometry(400,400),mat(0x3b4a3a));ground.rotation.x=-Math.PI/2;ground.position.z=100;SPIDY.add(ground);
+ const sky=new THREE.Mesh(new THREE.SphereGeometry(300,20,12),new THREE.MeshBasicMaterial({color:0x10183a,side:THREE.BackSide,fog:false}));sky.position.y=40;SPIDY.add(sky);SPY.sky=sky;
+ for(let i=0;i<30;i++){const h=10+Math.random()*40;blk(-150+i*10,-142+i*10,0,h,90+Math.random()*30,100+Math.random()*30,mat(0x2a3040),{parent:SPIDY});}
+ const webTex=ctex(64,64,(g,w,h)=>{g.strokeStyle='#fff';g.lineWidth=2;for(let a=0;a<8;a++){g.beginPath();g.moveTo(32,32);g.lineTo(32+Math.cos(a*.785)*30,32+Math.sin(a*.785)*30);g.stroke();}for(const r of [8,16,24]){g.beginPath();g.arc(32,32,r,0,7);g.stroke();}},false);
+ for(const [x,y] of [[-14,47],[-6,40],[8,44],[15,50],[3,36],[-12,53]]){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:webTex,transparent:true,depthWrite:false}));s.scale.set(1.1,1.1,1);s.position.set(x,y,.5);SPIDY.add(s);SPY.webs.push(s);}
+ SPY.kid=buildKid({shirt:0x111114,pants:0x111114,hair:0x111114,girl:false,s:1});SPIDY.add(SPY.kid.g);SPY.kid.g.visible=true;
+ for(const sx of [-1,1])blk(sx*.07-.045,sx*.07+.045,.14,.21,.12,.13,basic(0xffffff),{parent:SPY.kid.head});blk(-.14,.14,0,.33,-.13,.13,mat(0x111114),{parent:SPY.kid.head});}
+function startSpidy(){
+  if(state!=='play')return;state='spidy';unlock();showHUD(false);$('prompt').hidden=true;$('maskView').hidden=true;
+  Object.assign(SPY,{x:0,y:51,vy:0,got:0,t:0});for(const w of SPY.webs)w.visible=true;setLevel('spidy');fadeTo(1);setTimeout(()=>fadeTo(0),80);
+  $('escHud').hidden=false;$('handBtn').hidden=!isPhone;$('handBtn').textContent='🕸️';tone(330,.3,'sine',.08,660);
+  toast(isPhone?'Ты на стене дома! Джойстик — ползать, 🕸️ — прыжок. Собери 6 паутинок и залезь на крышу!':'Ты на стене дома! WASD — ползать, Пробел — прыжок. Собери 6 паутинок и залезь на крышу!',6);
+}
+function updateSpidy(dt){
+  const t=(SPY.t+=dt),ax=clamp((keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)-touchMove.x,-1,1),ay=clamp((keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)+touchMove.y,-1,1);
+  const jump=keys.Space||ESC.touch;if(jump&&!SPY.jumpHeld&&SPY.vy<=0){SPY.vy=9;tone(500,.15,'sine',.06,900);}SPY.jumpHeld=jump;
+  SPY.x=clamp(SPY.x+ax*4*dt,-20.5,20.5);SPY.y+=(ay*3+SPY.vy)*dt;SPY.vy=Math.max(0,SPY.vy-14*dt);SPY.y=clamp(SPY.y,2,56.2);
+  const k=SPY.kid;k.g.position.set(SPY.x,SPY.y-.5,.35);k.g.rotation.set(0,Math.PI,0);const ph=t*9*(Math.abs(ax)+Math.abs(ay)>.1?1:0);
+  k.armL.rotation.x=-2.6+Math.sin(ph)*.6;k.armR.rotation.x=-2.6-Math.sin(ph)*.6;k.legL.rotation.x=Math.sin(ph)*.5;k.legR.rotation.x=-Math.sin(ph)*.5;if(SPY.vy>0)k.g.rotation.z=Math.sin(t*20)*.2;else k.g.rotation.z=0;
+  camera.position.set(SPY.x*.85,YSP+SPY.y+.8,6.5);camera.lookAt(SPY.x,YSP+SPY.y,0);
+  for(const w of SPY.webs)if(w.visible){w.material.rotation+=dt;if(hyp(w.position.x-SPY.x,w.position.y-SPY.y)<1.1){w.visible=false;SPY.got++;[880,1175].forEach((f,i)=>tone(f,.1,'triangle',.08,0,i*.08));}}
+  $('escHud').textContent=SPY.got<6?`🕸️ Паутинки: ${SPY.got} из 6`:'🕸️ Все паутинки! Теперь на крышу!';$('escHud').classList.remove('warn');
+  if(SPY.got>=6&&SPY.y>55.6){state='cut';$('escHud').hidden=true;$('handBtn').hidden=true;$('handBtn').textContent='🤝';achieve('spiderman');
+    startCut([[0,()=>{camAt(SPY.x+4,YSP+58,8,SPY.x,YSP+56.4,0);toast('Ты на крыше! Человек-паук над всей Москвой 🕷️',4);for(let i=0;i<5;i++)tone([523,659,784,1046,1318][i],.25,'triangle',.08,0,i*.15);}],[5,()=>fadeTo(1)],
+      [6.3,()=>endCut('spidey','Ты позвонил по номеру 0677822 и заказал маску Человека-паука в чёрной расцветке. Её привезли в фирменной коробке с паутиной. Ты надел маску, вылез в окно на 18 этаже, ползал и прыгал по стене дома, собрал все паутинки и забрался на крышу. Макар до сих пор думает, что это был настоящий Человек-паук.')]],
+      (dt2,t2)=>{k.g.position.set(SPY.x,56.6,-1);k.armL.rotation.x=k.armR.rotation.x=-2.9;k.g.rotation.y=Math.sin(t2*3)*.4;});}
+}
+function resetMask(){MASK.st='';MASK_BOX.visible=false;wearMask(false);}
+
+/* ---------- «Понаблюдал за жизнью Макара» ----------
+   In «Жизнь Макара» watch him go about his day: be near him while he is doing things (at least 4 different
+   things, 4 hours of game time in all) over at least one whole day. */
+const WATCH={start:null,min:0,tasks:new Set()};
+function updateWatch(dt){
+  if(!D.life||state!=='play'||gotAch.watcher)return;if(WATCH.start===null)WATCH.start=LIFE.min;
+  if(MS.lv===P.lv&&MK.g.visible&&hyp(P.x-MS.x,P.z-MS.z)<9){WATCH.min+=dt;WATCH.tasks.add(MS.state==='sleep'?'sleep':MS.task);}
+  if(LIFE.min-WATCH.start>=1440&&WATCH.min>=240&&WATCH.tasks.size>=4)achieve('watcher');
+}
+/* ---------- graphics ----------
+   «Высокая» графика (the default on a computer) turns on real shadows: a sun that follows you casts the shadows
+   of furniture, people and cars. On any setting you have your own shadow, and the more you carry, the bigger it
+   gets. The river shines, the taps in the bathrooms run, and the gecko has real leopard spots. */
+const GFX={hi:!isPhone};try{const v=localStorage.getItem('makar-gfx');if(v)GFX.hi=v==='hi';}catch(e){}
+const SHD=new THREE.DirectionalLight(0xfff4e0,.3);SHD.castShadow=true;SHD.shadow.mapSize.set(2048,2048);Object.assign(SHD.shadow.camera,{left:-16,right:16,top:16,bottom:-16,near:1,far:70});SHD.shadow.bias=-.0008;scene.add(SHD);scene.add(SHD.target);
+const LEVEL_GROUPS=()=>[YARD,PARK,RIVER,CITY,SCHOOL,DUBAI,TRIPG,BRONYA,EGORH,EHOME,MHOME,LANDG,SHOPG,SPIDY,SPACE];
+function shadowFlags(){   // furniture, people and cars cast shadows; walls, ceilings and floors only receive them
+  const L=new Set(LEVEL_GROUPS()),b=new THREE.Box3();
+  scene.traverse(o=>{if(!o.isMesh)return;o.receiveShadow=true;let p=o,base=0;while(p){if(L.has(p)){base=p.position.y;break;}p=p.parent;}
+    b.setFromObject(o);o.castShadow=b.max.y-base<2.5&&b.max.x-b.min.x<8&&b.max.z-b.min.z<8;if(o.material&&!Array.isArray(o.material))o.material.needsUpdate=true;});
+}
+function applyGfx(){renderer.shadowMap.enabled=GFX.hi;renderer.shadowMap.type=THREE.PCFSoftShadowMap;SHD.visible=GFX.hi;if(GFX.hi&&!applyGfx.done){applyGfx.done=true;shadowFlags();}scene.traverse(o=>{if(o.isMesh&&o.material&&!Array.isArray(o.material))o.material.needsUpdate=true;});try{localStorage.setItem('makar-gfx',GFX.hi?'hi':'lo');}catch(e){}renderMenuBtns();}
+const gfxLabel=()=>`Графика: ${GFX.hi?'высокая ✨':'обычная'}`;
+const MY_SHADOW=new THREE.Mesh(new THREE.CircleGeometry(1,28),new THREE.MeshBasicMaterial({map:ctex(64,64,(g,w,h)=>{const r=g.createRadialGradient(w/2,h/2,2,w/2,h/2,w/2);r.addColorStop(0,'rgba(0,0,0,1)');r.addColorStop(.55,'rgba(0,0,0,.75)');r.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=r;g.fillRect(0,0,w,h);},false),transparent:true,opacity:.35,depthWrite:false}));MY_SHADOW.rotation.x=-Math.PI/2;MY_SHADOW.renderOrder=2;scene.add(MY_SHADOW);
+function updateGraphics(dt,time){
+  const on=state==='play'&&!P.driving&&!P.hidden,base=baseY(P.lv),n=Math.min(10,INV.length);MY_SHADOW.visible=on;
+  if(on){const r=.24+n*.055;MY_SHADOW.scale.set(r,r,1);MY_SHADOW.position.set(P.x,base+.012,P.z);MY_SHADOW.material.opacity=.28+n*.035;}
+  if(GFX.hi){SHD.position.set(P.x+7,base+16,P.z+5);SHD.target.position.set(P.x,base,P.z);SHD.intensity=P.lv==='flat'||P.lv==='school'||P.lv==='land'?.55:.6;}
+  for(const t of TAPS)if(t.on){t.mesh.scale.x=t.mesh.scale.z=1+Math.sin(time*40)*.15;if((t.sndT-=dt)<=0&&P.lv==='flat'&&hyp(P.x-t.x,P.z-t.z)<6){t.sndT=.45;nz(.07,2400,.5,0,0,'bandpass');}}
+}
+// the taps: open one and the water runs
+const TAPS=[];
+{const b=new THREE.Box3(),c=new THREE.Vector3(),M=new THREE.MeshPhongMaterial({color:0x9fd8ff,transparent:true,opacity:.6,shininess:120,specular:0xffffff});
+ for(const name of ['Раковина с зеркалом','Раковина']){const t=TPL.find(t=>t.name===name);if(!t)continue;b.makeEmpty();for(const m of t.meshes)b.expandByObject(m);b.getCenter(c);
+   const s=cyl(c.x,.8,1.02,c.z,.013,M);s.visible=false;const tap={x:c.x,z:c.z,on:false,mesh:s,sndT:0};TAPS.push(tap);
+   INTER.push({x:c.x,z:c.z,r:1.1,prio:.2,label:()=>tap.on?'Закрыть кран':'Открыть кран 🚰',act:()=>{tap.on=!tap.on;s.visible=tap.on;nz(.08,900,.12);}});}}
+WATER.material.shininess=160;WATER.material.specular.setHex(0xddeeff);
+function resetGraphics(){for(const t of TAPS){t.on=false;t.mesh.visible=false;}WATCH.start=null;WATCH.min=0;WATCH.tasks.clear();}
+/* ---------- the game on the PS5 ----------
+   Not a copy of any real game: a race through our own town at sunset in a pink sports car, 90 seconds to pick up
+   10 gold coins on the roads. E gets out and ends the game; then you are back on the sofa in Makar's room. */
+const PSR={on:false,t:0,coins:[],got:0,save:null};
+{const tex=ctex(64,64,(g,w,h)=>{const r=g.createRadialGradient(w/2,h/2,4,w/2,h/2,w/2);r.addColorStop(0,'#fff7c0');r.addColorStop(.5,'#ffd23f');r.addColorStop(1,'rgba(255,190,40,0)');g.fillStyle=r;g.fillRect(0,0,w,h);g.fillStyle='#b8860b';g.font='bold 30px Arial';g.textAlign='center';g.fillText('₽',w/2,h/2+11);},false);
+ for(let i=0;i<10;i++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthWrite:false}));s.scale.set(2.2,2.2,1);s.visible=false;CITY.add(s);PSR.coins.push(s);}}
+function psRaceStart(){
+  PSR.save={where:DRV.where,x:DRV.x,z:DRV.z,a:DRV.a,vis:DRV.g.visible,color:DRV.bodyM.color.getHex()};state='ride';fadeTo(1);toast('Загрузка… 🎮',1.2);
+  setTimeout(()=>{P.lv='city';setLevel('city');dropDrvCol();Object.assign(DRV,{x:-9,z:-3,a:-Math.PI/2,v:0,where:'city'});DRV.bodyM.color.setHex(0xff3fa4);DRV.g.visible=true;P.driving=true;placeDrv();
+    const R=CITY_ROADS;PSR.coins.forEach((s,i)=>{const along=i%2,c=R[(Math.random()*R.length)|0],t=-200+Math.random()*400;s.position.set(along?t:c,1.4,along?c:t);s.visible=true;});
+    Object.assign(PSR,{on:true,t:90,got:0});state='play';showHUD(true);$('escHud').hidden=false;fadeTo(0);toast('Гонка по городу на закате! Собери 10 золотых монет за 90 секунд. W/S — газ, A/D — руль, Shift — быстрее, E — выйти из игры.',6);},900);
+}
+function psRaceEnd(){
+  PSR.on=false;$('escHud').hidden=true;for(const s of PSR.coins)s.visible=false;const sv=PSR.save,got=PSR.got;state='ride';fadeTo(1);
+  setTimeout(()=>{P.driving=false;Object.assign(DRV,{x:sv.x,z:sv.z,a:sv.a,v:0,where:sv.where});DRV.g.visible=sv.vis;DRV.bodyM.color.setHex(sv.color);placeDrv();
+    if(sv.where==='city'&&sv.vis){Object.assign(DRV.col,{x0:DRV.x-1.3,x1:DRV.x+1.3,z0:DRV.z-1.3,z1:DRV.z+1.3});CCOL.push(DRV.col);}
+    P.lv='flat';setLevel('flat');Object.assign(P,{x:5.9,z:13.3,yaw:-Math.PI/2,pitch:0,room:null});PS.st='ready';state='play';fadeTo(0);
+    toast(got>=10?'🏆 Ты собрал все 10 монет! Лучшая гонка на PS5!':`Игра окончена: собрано монет ${got} из 10.`,4);},900);
+}
+function updatePSRace(dt,time){
+  if(!PSR.on||state!=='play')return;PSR.t-=dt;
+  for(const s of PSR.coins)if(s.visible){s.material.rotation=time*2;if(hyp(s.position.x-DRV.x,s.position.z-DRV.z)<2.6){s.visible=false;PSR.got++;[988,1318].forEach((f,i)=>tone(f,.1,'square',.06,0,i*.08));}}
+  $('escHud').textContent=`🎮 ${Math.ceil(PSR.t)} с · монеты ${PSR.got} из 10`;$('escHud').classList.remove('warn');
+  if(PSR.t<=0||PSR.got>=10||!P.driving||P.lv!=='city')psRaceEnd();
+}
+
+/* ---------- Makar's room, more of it ----------
+   An ant farm on a little table in the corner (water it; watch through the magnifier), a water bowl for the gecko,
+   a wardrobe with four doors that open, the PS5's cable, plush toys in the TV stand, the plush «Черемша» on its
+   book, a proper blanket for Makar, his iPhone 17 Pro Max on its charger, and Egor's pink anti-stress dumpling. */
+// the ant farm
+const ANT={water:70,ants:[],warnT:0};
+blk(3.72,4.42,0,.68,13.45,14.1,M_.woodD,{col:true});blk(3.7,4.44,.68,.72,13.43,14.12,M_.woodL);
+const ANT_TEX=ctex(256,180,(g,w,h)=>{g.fillStyle='#c9a46a';g.fillRect(0,0,w,h);g.fillStyle='#a9824a';for(let i=0;i<400;i++)g.fillRect(Math.random()*w,Math.random()*h,2,2);g.fillStyle='#e8d2a0';g.fillRect(0,0,w,26);
+  g.strokeStyle='#5a3a1c';g.lineWidth=7;g.lineCap='round';g.beginPath();g.moveTo(40,26);g.quadraticCurveTo(60,80,120,90);g.quadraticCurveTo(170,100,200,150);g.moveTo(120,90);g.lineTo(90,140);g.moveTo(180,26);g.quadraticCurveTo(170,60,140,70);g.stroke();
+  for(const [x,y] of [[120,92],[90,142],[200,150],[140,70]]){g.fillStyle='#5a3a1c';g.beginPath();g.ellipse(x,y,14,9,0,0,7);g.fill();}},false);
+const ANTFARM=new THREE.Group();ANTFARM.position.set(4.07,.72,13.85);scene.add(ANTFARM);
+{const glass=mat(0xdff4ff,{transparent:true,opacity:.28,shininess:120});const p=new THREE.Mesh(new THREE.PlaneGeometry(.5,.34),new THREE.MeshPhongMaterial({map:ANT_TEX}));p.position.set(0,.19,0);ANTFARM.add(p);
+ blk(-.27,.27,0,.03,-.04,.04,mat(0x2a6a3a),{parent:ANTFARM});blk(-.27,.27,.36,.38,-.04,.04,mat(0x2a6a3a),{parent:ANTFARM});for(const x of [-.27,.25])blk(x,x+.02,0,.38,-.04,.04,mat(0x2a6a3a),{parent:ANTFARM});
+ blk(-.25,.25,.03,.36,.03,.035,glass,{parent:ANTFARM});
+ const route=[[-.15,.33],[-.1,.2],[0,.17],[.1,.15],[.15,.07],[0,.17],[-.05,.07],[0,.17],[.04,.28],[.07,.33]];
+ for(let i=0;i<14;i++){const a=blk(-.006,.006,-.003,.003,.006,.009,basic(0x111111),{parent:ANTFARM});ANT.ants.push({m:a,k:Math.random()*route.length,v:.4+Math.random()*.5});}ANT.route=route;
+ const lens=new THREE.Group();lens.position.set(3.85,.725,13.6);lens.rotation.y=.6;scene.add(lens);cyl(0,0,.012,0,.06,mat(0x2a2a30),{parent:lens,seg:20});cyl(0,.003,.01,0,.052,mat(0xcfeeff,{transparent:true,opacity:.5,shininess:140}),{parent:lens,seg:20});blk(.055,.16,.002,.01,-.012,.012,mat(0x8a5a33),{parent:lens});}
+function antsDrops(){for(let i=0;i<5;i++)setTimeout(()=>nz(.05,3000,.12,0,0,'highpass'),i*120);}
+INTER.push({x:4.07,z:13.2,r:1.0,prio:.6,label:()=>ANT.water<35?'Полить муравьёв водой 💧 (им очень хочется пить!)':'Полить муравьёв водой 💧',act:()=>{ANT.water=100;antsDrops();toast('Ты капнул муравьям воды из пипетки. Они бегут пить! 🐜💧',3);}});
+INTER.push({x:3.85,z:13.2,r:.9,prio:.7,label:()=>'Посмотреть на муравьёв в лупу 🔍',act:()=>{
+  if(state!=='play')return;state='anim';$('prompt').hidden=true;$('lensView').hidden=false;const y0=P.yaw;toast(ANT.water<35?'Муравьи еле ползают: им нужна вода!':'Муравьи таскают песчинки по своим туннелям. Вода у них есть.',4);
+  ANIM={t:0,dur:7,step:t=>{camera.position.set(4.07+Math.sin(t*.4)*.06,.95,13.45);camera.lookAt(4.07,.9,13.86);},done:()=>{$('lensView').hidden=true;P.yaw=y0;}};}});
+function updateAnts(dt,time){
+  ANT.water=Math.max(0,ANT.water-dt*.08);const spd=ANT.water<20?.15:1,R=ANT.route;
+  if(P.lv==='flat')for(const a of ANT.ants){a.k=(a.k+dt*a.v*spd)%R.length;const i=Math.floor(a.k),f=a.k-i,p=R[i],q=R[(i+1)%R.length];a.m.position.set(p[0]+(q[0]-p[0])*f,p[1]+(q[1]-p[1])*f,.0075);a.m.rotation.z=Math.atan2(q[1]-p[1],q[0]-p[0]);}
+  if(ANT.water<20&&(ANT.warnT-=dt)<=0&&P.lv==='flat'&&hyp(P.x-4.07,P.z-13.85)<3){ANT.warnT=40;toast('Муравьи хотят пить! Полей их водой 💧',3);}
+}
+// the gecko's water bowl, in the terrarium
+const GWATER={level:60};const BOWL=cyl(5.66,.82,.835,13.95,.035,mat(0xd8d0c0),{seg:14}),BOWL_W=cyl(5.66,.832,.836,13.95,.028,mat(0x6fb8e8,{shininess:120,transparent:true,opacity:.85}),{seg:14});
+INTER.push({x:5.72,z:13.25,r:1.0,prio:.4,on:()=>GECKO.mode==='terr',label:()=>GWATER.level<30?'Налить ящерке воды 💧 (миска пустая!)':'Налить ящерке свежей воды 💧',act:()=>{GWATER.level=100;nz(.08,2600,.5,0,0,'bandpass');toast('Ты налил эублефару свежей воды. Он пьёт, лакая языком 🦎💧',3);}});
+// four wardrobe doors that open (nothing inside… usually)
+const WARD={open:0,want:0,doors:[]};
+for(const [z0,z1,hz,s] of [[10.0,10.59,10.0,1],[10.61,11.2,11.2,-1]])for(const [y0,y1] of [[0,1.02],[1.04,2.06]]){const pv=new THREE.Group();pv.position.set(4.27,0,hz);scene.add(pv);
+  blk(-.05,0,y0,y1,z0-hz,z1-hz,M_.wood,{parent:pv});blk(0,.03,(y0+y1)/2-.08,(y0+y1)/2+.08,(s>0?z1:z0)-hz-.04*s-.01,(s>0?z1:z0)-hz-.04*s+.01,M_.metal,{parent:pv});WARD.doors.push({pv,s});}
+INTER.push({x:4.75,z:10.6,r:1.0,prio:.3,on:()=>!SWAP.st,label:()=>WARD.want?'Закрыть дверцы шкафа':'Открыть дверцы шкафа (их тут 4)',act:()=>{WARD.want=WARD.want?0:1;nz(.08,700,.2);if(WARD.want)toast(SP.where==='wardrobe'&&!SP.caught?'В шкафу… сидит паук! 🕷️':'В шкафу пусто. Только вешалки.',2.5);}});
+// the PS5's cable: plug it in, and Makar is not amused
+const CABLE={on:false,loose:blk(6.3,6.36,0,.02,13.3,13.9,mat(0x111114)),plug:blk(6.85,6.9,.25,.32,13.24,13.3,mat(0x111114))};CABLE.plug.visible=false;
+INTER.push({x:6.1,z:13.3,r:.9,prio:1.1,on:()=>!CABLE.on,label:()=>'Подключить провод к PS5 🔌',act:()=>{CABLE.on=true;CABLE.loose.visible=false;CABLE.plug.visible=true;tone(1200,.06,'square',.06);
+  setTimeout(()=>{say('ТЫ ЧТО, ГНОМ?!',2.6);nz(.15,400,.4);achieve('gnome');},700);}});
+// plush toys in the TV stand, and «Черемша» on her book by the bed
+blk(6.38,6.42,.05,.45,13.0,14.1,mat(0x2a1a10));
+for(const [z,c] of [[13.2,0xc88a3a],[13.55,0xf06aa0],[13.9,0x6fb8e8]]){sph(6.36,.17,z,.1,mat(c),{seg:10});sph(6.3,.3,z,.07,mat(c),{seg:10});for(const s of [-1,1])sph(6.3,.37,z+s*.05,.025,mat(c),{seg:8});for(const s of [-1,1])sph(6.24,.31,z+s*.025,.01,basic(0x111111),{seg:6});}
+{blk(3.75,4.15,0,.05,12.2,12.5,mat(0x8a1f24));blk(3.76,4.14,.05,.055,12.21,12.49,mat(0xf4efe2));const c=mat(0x6fae4a,{shininess:30});sph(3.95,.12,12.35,.08,c,{seg:12}).scale.set(1,.8,1.3);sph(3.95,.2,12.45,.055,c,{seg:10});
+ for(const s of [-1,1]){sph(3.95+s*.025,.22,12.5,.012,basic(0x111111),{seg:6});blk(3.95+s*.03-.006,3.95+s*.03+.006,.24,.31,12.42,12.44,mat(0x4a8a3a));}
+ const sign=new THREE.Mesh(new THREE.PlaneGeometry(.34,.1),new THREE.MeshBasicMaterial({map:ctex(256,76,(g,w,h)=>{g.fillStyle='#fff6dc';g.fillRect(0,0,w,h);g.fillStyle='#d8201c';g.font='bold 36px Arial';g.textAlign='center';g.textBaseline='middle';g.fillText('ХУЛИГАНСКИЙ!',w/2,h/2+2);},false)}));sign.position.set(3.69,.35,12.35);sign.rotation.y=Math.PI/2;scene.add(sign);
+ INTER.push({x:4.3,z:12.35,r:.9,prio:.5,label:()=>'Посмотреть на Черемшу',act:()=>toast('Это Черемша: она лежит на книге, а на табличке написано «ХУЛИГАНСКИЙ!» 🌿',3.5)});}
+// a real blanket over Makar when he sleeps
+const BLANKET=new THREE.Mesh(new THREE.BoxGeometry(1.25,.12,.78),new THREE.MeshPhongMaterial({map:ctex(128,80,(g,w,h)=>{g.fillStyle='#3f6fc9';g.fillRect(0,0,w,h);g.strokeStyle='#5a86dd';g.lineWidth=3;for(let x=0;x<w;x+=16){g.beginPath();g.moveTo(x,0);g.lineTo(x+8,h);g.stroke();}g.fillStyle='rgba(255,255,255,.12)';for(let y=0;y<h;y+=20)g.fillRect(0,y,w,6);},false),shininess:8}));BLANKET.visible=false;scene.add(BLANKET);
+// the iPhone 17 Pro Max, charging on the bed
+const IPH=new THREE.Group();IPH.position.set(5.35,.56,11.45);IPH.rotation.y=.4;scene.add(IPH);
+{blk(-.04,.04,0,.008,-.08,.08,mat(0xd9781f,{shininess:90,specular:0x888888}),{parent:IPH});blk(-.037,.037,.008,.009,-.077,.077,basic(0x0b0d14),{parent:IPH});blk(-.038,.005,.008,.014,-.078,-.035,mat(0xd9781f,{shininess:90}),{parent:IPH});
+ for(const [x,z] of [[-.026,-.068],[-.008,-.068],[-.017,-.05]])cyl(x,.014,.018,z,.008,mat(0x222228,{shininess:140}),{parent:IPH,seg:12});
+ blk(-.006,.006,0,.006,.08,.6,M_.white,{parent:IPH});}
+blk(3.6,3.62,.28,.34,11.0,11.06,M_.white);
+INTER.push({x:5.35,z:11.0,r:.9,prio:.5,label:()=>'Посмотреть iPhone 17 Pro Max',act:()=>toast('iPhone 17 Pro Max Макара, оранжевый, с тремя камерами. Заряжается: 67% 🔋',3.5)});
+// Egor's pink anti-stress dumpling: he brings it every time he comes
+const DUMP_BITS=[];
+const DUMP=(()=>{const g=new THREE.Group();scene.add(g);const m=mat(0xff9fc8,{shininess:20});const b=sph(0,.05,0,.08,m,{parent:g,seg:14});b.scale.set(1.2,.6,1);for(let i=-2;i<=2;i++){const p=sph(i*.025,.085,0,.02,m,{parent:g,seg:8});p.scale.set(.6,1,1.4);}
+  for(const s of [-1,1])sph(s*.03,.07,.075,.008,basic(0x222222),{parent:g,seg:6});g.visible=false;return {g,on:false,sq:0};})();
+const egorHere=()=>FR.L[0].st==='in'&&EGOR.m.g.visible&&P.lv==='flat';
+// give it to Egor and he squeezes it too hard: it rips and the pink filling flies out
+function egorRips(){
+  if(state!=='play')return;state='anim';$('prompt').hidden=true;DUMP.torn=true;kidSay(EGOR,'Дай-ка я помну! Сильнее… ещё сильнее…');const x=DUMP.g.position.x,z=DUMP.g.position.z;
+  ANIM={t:0,dur:4.2,step:t=>{camera.position.set(x+.55,1.05,z-.35);camera.lookAt(x,.6,z);const k=t<2.4?Math.abs(Math.sin(t*7))*(t/2.4):0;DUMP.g.scale.set(1+k*.5,1-k*.6,1+k*.5);
+      if(t>=2.4&&!DUMP.ripped){DUMP.ripped=true;DUMP.g.scale.set(1.5,.25,1.3);nz(.3,1800,.25,0,0,'bandpass');tone(220,.3,'sawtooth',.08,90);for(let i=0;i<18;i++){const b=sph(x,.62,z,.012+Math.random()*.012,mat(0xffc4dc),{seg:6});b.v={x:(Math.random()-.5)*1.6,y:1+Math.random()*1.4,z:(Math.random()-.5)*1.6};DUMP_BITS.push(b);}}
+      for(const b of DUMP_BITS){if(!b.v)continue;b.v.y-=6*(1/60);b.position.x+=b.v.x/60;b.position.y=Math.max(.565,b.position.y+b.v.y/60);b.position.z+=b.v.z/60;}},
+    done:()=>{kidSay(EGOR,'Ой… Я его прорвал! Прости, Макар!');if(MS.lv==='flat'&&!MS.away&&MS.state!=='sleep')setTimeout(()=>say('Егор! Мой антистресс!',2.5),2200);achieve('dumpling');}};
+}
+INTER.push({get x(){return DUMP.g.position.x;},get z(){return DUMP.g.position.z;},r:.9,prio:.8,on:()=>DUMP.on&&!DUMP.torn&&egorHere(),label:()=>'Дать Егору помять антистресс 🥟',act:egorRips});
+INTER.push({get x(){return DUMP.g.position.x;},get z(){return DUMP.g.position.z;},r:.9,prio:.7,on:()=>DUMP.on&&!DUMP.torn,label:()=>DUMP.torn?'Антистресс прорван 😢':'Помять антистресс-дамплинг 🥟',act:()=>{DUMP.sq=1;nz(.06,600,.25,0,0,'lowpass');toast('Пиу-пиу! Мягкий розовый дамплинг от Егора 💗',2);}});
+function egorGift(){if(DUMP.on)return;DUMP.on=true;DUMP.g.visible=true;DUMP.g.position.set(4.9,.56,11.95);setTimeout(()=>{if(P.lv==='flat')kidSay(EGOR,'Держи, Макар! Розовый антистресс-дамплинг, мни сколько хочешь!');},2600);}
+function updateRoom(dt,time){
+  updateAnts(dt,time);GWATER.level=Math.max(0,GWATER.level-dt*.05);BOWL_W.visible=GWATER.level>5;BOWL_W.scale.y=Math.max(.2,GWATER.level/100);
+  WARD.open+=(WARD.want-WARD.open)*Math.min(1,dt*5);for(const d of WARD.doors)d.pv.rotation.y=d.s*WARD.open*1.7;
+  const sleep=MS.state==='sleep'&&MS.lv==='flat';BLANKET.visible=sleep;if(sleep){BLANKET.position.set(5.0,.62+Math.sin(time*1.4)*.008,bedZ());}
+  if(DUMP.sq>0&&!DUMP.torn){DUMP.sq=Math.max(0,DUMP.sq-dt*2.5);DUMP.g.scale.set(1+DUMP.sq*.35,1-DUMP.sq*.5,1+DUMP.sq*.35);}
+}
+function resetRoom(){Object.assign(ANT,{water:70});GWATER.level=60;WARD.want=WARD.open=0;CABLE.on=false;CABLE.loose.visible=true;CABLE.plug.visible=false;DUMP.on=false;DUMP.torn=DUMP.ripped=false;DUMP.g.visible=false;DUMP.g.scale.set(1,1,1);for(const b of DUMP_BITS)scene.remove(b);DUMP_BITS.length=0;}
+
+/* ---------- «Рюкзак»: after three weeks of «Жизнь Макара» Matvey flies off to Uzbekistan ----------
+   He waits with his suitcase by Makar's entrance in town. Jump on him («А как же я?!»), Makar comes running too,
+   everybody yells «Мы рюкзаки!» and you all fly to Uzbekistan: break-dance on the square, the parents turn up,
+   sit down («Иди нафиг!») and dance even harder, Bronya's plane from Dubai crashes next to you and all its
+   passengers dance «Я тебя могу». Then the credits roll… but the game goes on. */
+const YU=-4500,UZG=new THREE.Group();UZG.position.y=YU;UZG.visible=false;scene.add(UZG);
+const UZ={st:'',kids:[],par:[],plane:null,bro:null,pass:[],matv:null,matvCity:null};
+{const sand=new THREE.Mesh(new THREE.PlaneGeometry(400,400),mat(0xe2c48a));sand.rotation.x=-Math.PI/2;UZG.add(sand);
+ const sky=new THREE.Mesh(new THREE.SphereGeometry(300,20,12),new THREE.MeshBasicMaterial({side:THREE.BackSide,fog:false,map:ctex(4,128,(g,w,h)=>{const r=g.createLinearGradient(0,0,0,h);r.addColorStop(0,'#3f8fe8');r.addColorStop(.5,'#9fd0ff');r.addColorStop(1,'#f2d6a8');g.fillStyle=r;g.fillRect(0,0,w,h);},false)}));UZG.add(sky);
+ const tile=mat(0x1f6fc9),gold=mat(0xd9b26a),wall=mat(0xe9d8b0);
+ blk(-16,16,0,12,-40,-30,wall,{parent:UZG});blk(-5,5,0,16,-30.4,-29.6,tile,{parent:UZG});blk(-3.4,3.4,0,10,-29.7,-29.4,mat(0x2a3a5a),{parent:UZG});
+ const dome=sph(0,12,-35,7,mat(0x2fa0d8,{shininess:80}),{parent:UZG,seg:24});dome.scale.set(1,1.15,1);sph(0,20.5,-35,.6,gold,{parent:UZG,seg:10});
+ for(const x of [-18,18]){cyl(x,0,26,-34,1.4,wall,{parent:UZG,seg:14});cyl(x,26,28,-34,1.8,tile,{parent:UZG,seg:14});sph(x,29,-34,1.4,mat(0x2fa0d8),{parent:UZG,seg:12});}
+ const pat=[];for(let x=-15;x<15;x+=1.5)for(let y=1;y<11;y+=2)pat.push([x,x+1.1,y,y+1.1,-29.95,-29.9,(x*3+y)%4<2?0x2fa0d8:0xd9b26a]);instBoxes(UZG,pat,basic(0xffffff));
+ for(const [x,z] of [[-12,-8],[12,-8],[-14,6],[14,6]]){cyl(x,0,4,z,.25,mat(0x8a5a33),{parent:UZG,seg:8});sph(x,4.6,z,1.8,mat(0x3f9a4a),{parent:UZG,seg:10});}
+ UZ.matvCity=buildKid({tag:'Матвей 🎒',tagColor:'#ffb3c7',shirt:0xff9f43,pants:0x2f4a7a,hair:0x6a3e1e,cheeks:true,girl:false,s:.95});CITY.add(UZ.matvCity.g);UZ.matvCity.g.visible=false;
+ blk(-.15,.15,.55,.95,-.2,-.1,mat(0x2fa04a),{parent:UZ.matvCity.g});blk(.3,.62,0,.5,-.15,.15,mat(0x7a1fa8),{parent:UZ.matvCity.g});
+ UZ.matv=buildKid({shirt:0xff9f43,pants:0x2f4a7a,hair:0x6a3e1e,cheeks:true,girl:false,s:.95,tag:'Матвей',tagColor:'#ffb3c7'});UZG.add(UZ.matv.g);
+ UZ.egor=buildKid({shirt:0x2f6fd6,pants:0x2f4a7a,hair:0xc88a3a,girl:false,tag:'Егор',tagColor:'#7fd0ff'});UZG.add(UZ.egor.g);
+ for(const o of [{mom:true,shirt:0xd94f8a,hair:0x5a3218},{shirt:0x3d6fb0,hair:0x2a2a2a}]){const w=buildWalker(o);UZG.add(w.g);w.g.visible=true;UZ.par.push({w,x:0,z:0,ph:0});}
+ UZ.bro=buildKid({shirt:0xffffff,pants:0x2a2a2a,hair:0x3a2414,girl:false,tag:'Броня',tagColor:'#5ee6a0'});UZG.add(UZ.bro.g);
+ for(let i=0;i<6;i++){const k=buildKid({girl:i%2===0,shirt:[0xd8402f,0x3fbf5a,0xf2c230,0x7a5ad8,0xf06aa0,0x1dd1a1][i],pants:0x2a2a3a,hair:[0x3a2414,0xc88a3a,0x1b1b1b][i%3],skirt:i%2===0?0x2f6fd6:0,s:1.2});UZG.add(k.g);UZ.pass.push(k);}
+ UZ.plane=buildPlane();UZG.add(UZ.plane);}
+const UZK=m=>({m,x:0,z:0,face:0,spd:0,stun:0,hold:0,s:1});
+INTER.push({lv:'city',x:-20,z:-10.5,r:1.6,prio:1,on:()=>UZ.st==='wait',label:()=>'Запрыгнуть на Матвея: «А как же я?!» 🎒',act:()=>{if(state==='play')startCut(UZ_SCRIPT,updUz);}});
+function updateUzWait(){
+  if(!D.life||UZ.st||state!=='play'||LIFE.min<21*1440)return;UZ.st='wait';UZ.matvCity.g.visible=true;Object.assign(UZ.matvCity.g.position,{x:-20,y:0,z:-10.5});UZ.matvCity.g.rotation.y=Math.PI;
+  toast('Прошло три недели… Матвей уезжает в Узбекистан! Он ждёт такси с рюкзаком у подъезда Макара в городе 🎒',7);
+}
+const DANCERS_UZ=()=>[UZ.D.matv,UZ.D.you,UZ.D.egor];
+const UZ_SCRIPT=[
+  [0,()=>{UZ.st='go';camAt(-17.5,YC+1.7,-7.5,-20,YC+1.1,-10.5);talkAs('ТЫ','А как же я?!',{pitch:1.6,rate:1.1});toast('Ты запрыгнул Матвею на спину!',3);}],
+  [2.4,()=>{Object.assign(MS,{lv:'city',x:-22.5,z:-8.5,face:Math.PI*.75,state:'look',spd:0,seat:null,sitK:0});MK.g.visible=true;say('И я! А как же я?!',2.4);}],
+  [5,()=>{talkAs('ВСЕ','МЫ РЮКЗАКИ!!!',{pitch:1.4,rate:1.1});toast('🎒 Мы рюкзаки! Полетели в Узбекистан!',3);}],
+  [7.6,()=>fadeTo(1)],
+  [8.8,()=>{UZ.matvCity.g.visible=false;setLevel('uz');UZ.D={matv:UZK(UZ.matv),you:UZK(YOU_KID),egor:UZK(UZ.egor)};UZG.add(YOU_KID.g);YOU_KID.g.visible=true;UZ.matv.g.visible=UZ.egor.g.visible=true;
+    DANCERS_UZ().forEach((n,i)=>{n.x=-2+i*1.6;n.z=-8;});Object.assign(MS,{lv:'uz',x:2.8,z:-8,face:0,state:'look',spd:0});MK.g.visible=true;
+    for(const [i,p] of UZ.par.entries()){p.x=26+i;p.z=-4;p.w.g.visible=false;}UZ.bro.g.visible=false;for(const k of UZ.pass)k.g.visible=false;UZ.plane.visible=false;
+    camAt(0,YU+2.4,4,0,YU+1.2,-9);fadeTo(0);toast('Узбекистан! 🇺🇿 Брейк-данс на площади!',4);}],
+  [14,()=>{for(const p of UZ.par)p.w.g.visible=true;toast('Прибежали родители!',2.5);}],
+  [17,()=>{talkAs('МАМА','Иди нафиг!',{female:true,pitch:1.1,rate:1.1});UZ.sit=true;}],
+  [18.6,()=>{talkAs('ПАПА','Иди нафиг!',{pitch:.75,rate:1.1});}],
+  [20.4,()=>{UZ.sit=false;UZ.hard=true;toast('Родители танцуют ещё жёстче! 🕺💃',3);}],
+  [23,()=>{UZ.plane.visible=true;UZ.planeT=0;toast('Из Дубая летит самолёт…',2.5);camAt(-6,YU+4,8,8,YU+4,-14);}],
+  [27,()=>{nz(.6,300,1.4);tone(55,1,'sawtooth',.2,25);for(let i=0;i<14;i++)greenPuff(UZG,18+Math.random()*12,Math.random()*3,-30+Math.random()*6,1,9,2.8,i*.05);toast('БАБАХ! Самолёт врезался в землю рядом с вами!',3);}],
+  [29,()=>{UZ.bro.g.visible=true;Object.assign(UZ.D,{bro:Object.assign(UZK(UZ.bro),{x:8,z:-11})});talkAs('БРОНЯ','Привет из Дубая! Я тоже с вами!',{pitch:1.5});}],
+  [31.5,()=>{UZ.pass.forEach((k,i)=>{k.g.visible=true;UZ.D['p'+i]=Object.assign(UZK(k),{x:6+(i%3)*1.4,z:-14+Math.floor(i/3)*1.6,s:1.2});});camAt(2,YU+3,6,4,YU+1.2,-10);toast('Все пассажиры танцуют танец «Я тебя могу»! 💃',4);}],
+  [38,()=>fadeTo(1)],
+  [39.4,()=>{achieve('backpack');showCredits();}],
+];
+function updUz(dt,t){
+  if(t<8.8){const n=UZK(UZ.matvCity);Object.assign(n,{x:-20,z:-10.5,face:Math.PI});poseKid(n,dt,false);if(MS.lv==='city'){MS.spd=0;animMakar(dt);}return;}
+  if(UZ.planeT!==undefined&&UZ.planeT<4.2){UZ.planeT+=dt;const k=Math.min(1,UZ.planeT/4);UZ.plane.position.set(-60+k*84,40*(1-k)+1,-30);UZ.plane.rotation.set(0,Math.PI,-.3*(1-k)+(k>=1?.25:0));}
+  const D=UZ.D;Object.keys(D).forEach((key,i)=>{const n=D[key];poseKid(n,dt,false);const m=n.m,b=t*6+i;
+    if(t>9.2&&t<10.4&&i<3){const k=(t-9.2)/1.2;m.g.position.y=Math.sin(k*Math.PI)*1.1;m.g.rotation.x=-k*Math.PI*2;}
+    else{m.g.rotation.x=0;m.g.position.y=Math.abs(Math.sin(b))*.18;m.armL.rotation.x=-1.6+Math.sin(b)*1.2;m.armR.rotation.x=-1.6-Math.sin(b)*1.2;m.legL.rotation.x=Math.sin(b)*.6;m.legR.rotation.x=-Math.sin(b)*.6;n.face=key==='you'&&t>12?n.face+dt*9:Math.sin(t*3+i)*.6;}});
+  MS.spd=0;animMakar(dt);MK.armL.rotation.x=-2.6+Math.sin(t*12)*.6;MK.armR.rotation.x=-2.6-Math.sin(t*12)*.6;
+  UZ.par.forEach((p,i)=>{if(!p.w.g.visible)return;const tx=-4+i*9.5,tz=-6,d=hyp(tx-p.x,tz-p.z);if(d>.1&&!UZ.sit&&!UZ.hard){const st=Math.min(d,4*dt);p.x+=(tx-p.x)/d*st;p.z+=(tz-p.z)/d*st;p.ph+=dt*12;}
+    const w=p.w,k=UZ.hard?1.6:1;w.g.position.set(p.x,UZ.sit?-.45:UZ.hard?Math.abs(Math.sin(t*9+i))*.25:0,p.z);w.g.rotation.y=UZ.hard?t*6*(i?1:-1):-Math.PI*.15*(i?-1:1);
+    w.legL.rotation.x=UZ.sit?-1.5:Math.sin(p.ph+t*8*(UZ.hard?1:0))*.6*k;w.legR.rotation.x=UZ.sit?-1.5:-Math.sin(p.ph+t*8*(UZ.hard?1:0))*.6*k;w.armL.rotation.x=UZ.hard?-2.8+Math.sin(t*14)*.8:-.4;w.armR.rotation.x=UZ.hard?-2.8-Math.sin(t*14)*.8:-.4;});
+  const beat=Math.floor(t*4);if(beat!==updUz.b){updUz.b=beat;nz(beat%2?.04:.14,beat%2?6000:120,.08,0,0,beat%2?'highpass':'lowpass');tone([131,131,165,147,175,175,165,147][Math.floor(beat/2)%8],.18,'square',.05);if(beat%8===6)tone(523,.12,'triangle',.04);}
+}
+// the credits: everyone who played in it… and then the game simply goes on
+const CREDITS=[['Побег от Макара',''],['Made by','Макар Ефремов and B B Games'],['В ролях',''],['Макар','Макар Ефремов'],['Егор','Рязанов Егор'],['Матвей','Гранчак Матвей'],['','Кожевников Кирилл'],['','Головкина Виктория'],['','Головкин Сергей'],['','Головкина Эмилия'],['','Головкина Богинин Иван'],['Броня','Бронислав Басов'],['Газан','Газан Константинович'],['Ящерка','Яшин Коллоид'],['Богомол','Богомолов Ллойд'],['Муравьи','Муравьёв и Богомолов Ллойд'],['Код помогал писать','Claude'],['Спасибо, что играешь!','']];
+function showCredits(){
+  state='credits';showHUD(false);fadeTo(0);hush();const c=$('credits'),list=$('creditsList');list.innerHTML='';for(const [a,b] of CREDITS){const r=el('div','cr');if(a)r.appendChild(el('b',null,a));if(b)r.appendChild(el('span',null,b));list.appendChild(r);}
+  c.hidden=false;list.classList.remove('roll');void list.offsetWidth;list.classList.add('roll');for(let i=0;i<16;i++)tone([523,659,784,659][i%4],.3,'triangle',.05,0,i*.9);
+  setTimeout(()=>{if(state!=='credits')return;$('creditsJoke').hidden=false;tone(988,.2,'square',.08);},19000);
+  setTimeout(()=>{if(state!=='credits')return;c.hidden=true;$('creditsJoke').hidden=true;endUz();},23500);
+}
+function endUz(){
+  UZ.st='done';UZ.D=null;YOU_KID.g.visible=false;P.lv='city';setLevel('city');Object.assign(P,{x:-20,z:-12,yaw:Math.PI,pitch:0,room:null});comeHome(true);state='play';showHUD(true);fadeTo(0);
+  toast('Шутка! Игра не пройдена 😉 Достижение «Рюкзак» получено. Матвей прилетел обратно и снова ходит в школу.',7);
+}
+function resetUz(){UZ.st='';UZ.matvCity.g.visible=false;UZ.planeT=undefined;UZ.sit=UZ.hard=false;$('credits').hidden=true;}
+// Makar mostly plays Roblox on the PS5 with Egor (Egor plays from his computer, they talk on the phone)
+const RBX={tex:ctex(256,140,()=>{},false),t:0,talkT:6};
+function rbxDraw(t){const c=RBX.tex.image,g=c.getContext('2d'),W=c.width,H=c.height;const r=g.createLinearGradient(0,0,0,H);r.addColorStop(0,'#7fc8ff');r.addColorStop(1,'#cfeeff');g.fillStyle=r;g.fillRect(0,0,W,H);
+  for(let i=0;i<6;i++){const x=((i*60-t*30)%(W+60)+W+60)%(W+60)-40;g.fillStyle=['#e84a4a','#4ae86a','#f2c230','#4a8ae8','#e84ae0','#ff9f43'][i];g.fillRect(x,100-(i%3)*18,46,10);}
+  for(const [x0,c1,c2,ph] of [[70,'#2f6fd6','#ffd23f',0],[150,'#ff9f43','#6a3e1e',1.3]]){const y=70-Math.abs(Math.sin(t*3+ph))*26;g.fillStyle=c1;g.fillRect(x0,y,14,16);g.fillStyle='#f0c19c';g.fillRect(x0+2,y-12,10,10);g.fillStyle=c2;g.fillRect(x0+2,y-14,10,4);g.fillStyle='#2a2a3a';g.fillRect(x0,y+16,6,10);g.fillRect(x0+8,y+16,6,10);}
+  g.fillStyle='rgba(0,0,0,.45)';g.fillRect(4,4,170,16);g.fillStyle='#fff';g.font='bold 11px Arial';g.fillText('Роблокс · Обби: Макар и Егор',8,15);RBX.tex.needsUpdate=true;}
+function rbxScreen(on){if(on){if(roomTV.on!=='rbx'){roomTV.on='rbx';roomTV.m.map=RBX.tex;roomTV.m.color.setHex(0xffffff);roomTV.m.needsUpdate=true;}}else if(roomTV.on==='rbx')psScreen(false);}
+const EGOR_PHONE=['Макар, прыгай на синюю платформу!','Я уже на финише, догоняй!','Ха-ха, ты упал в лаву!','Давай ещё раз этот обби!','Макар, у меня комп лагает!'];
+function updateRbx(dt,time){
+  const playing=MS.lv==='flat'&&MS.state==='sit'&&MS.task==='ps';if(PS.st||roomTV.on==='gecko')return;rbxScreen(playing);if(!playing)return;
+  if((RBX.t-=dt)<=0){RBX.t=.1;rbxDraw(time);}
+  if(P.lv==='flat'&&hyp(P.x-MS.x,P.z-MS.z)<7&&(RBX.talkT-=dt)<=0&&subT<=0){RBX.talkT=11+Math.random()*6;talkAs('ЕГОР (по телефону)',pick(EGOR_PHONE),{pitch:1.6,rate:1.1});}
+}
+
+/* ---------- the calendar, New Year and Makar's birthday ----------
+   «Жизнь Макара» starts on Monday 30 November 2026, so its days have real dates; in the other modes the calendar
+   shows today. From 20 November to 14 January the game is in a New Year mood: a tree with lights and presents in
+   the living room, garlands, snow outside, a snowman in the yard, a big tree in town and fireworks at New Year.
+   On 4 December it is Makar's birthday: balloons, a banner, a cake with candles, and you can wish him a happy one. */
+const MONTHS=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'],MONTHS_N=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'],WD=['воскресенье','понедельник','вторник','среда','четверг','пятница','суббота'];
+const LIFE_START=new Date(2026,10,30);
+function gameDate(){if(D.life){const d=new Date(LIFE_START);d.setDate(d.getDate()+Math.floor(LIFE.min/1440));return d;}return new Date();}
+const isBirthday=(d=gameDate())=>d.getMonth()===11&&d.getDate()===4;
+const festive=(d=gameDate())=>{const m=d.getMonth(),n=d.getDate();return m===11||m===0&&n<=14||m===10&&n>=20;};
+const dateText=d=>`${d.getDate()} ${MONTHS[d.getMonth()]}, ${WD[d.getDay()]}`;
+function showCalendar(){
+  if(state==='play'){state='kid';unlock();showHUD(false);}const back=()=>startPlay(),now=gameDate(),y=now.getFullYear(),m=now.getMonth(),first=new Date(y,m,1),days=new Date(y,m+1,0).getDate(),body=el('div','calGrid');
+  for(const h of ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'])body.appendChild(el('b',null,h));for(let i=0;i<(first.getDay()+6)%7;i++)body.appendChild(el('span'));
+  for(let d=1;d<=days;d++){const mark=m===11&&d===4?'🎂':m===11&&d===31?'🎄':m===0&&d===1?'🎆':'',c=el('span',(d===now.getDate()?'today ':'')+(mark?'mark':''),String(d));if(mark)c.appendChild(el('i',null,mark));body.appendChild(c);}
+  panel(`${MONTHS_N[m]} ${y}`,`Сегодня ${dateText(now)}.`+(m===11?' 🎂 4 декабря — день рождения Макара. 🎄 31 декабря — Новый год!':''),[['Закрыть',back]],body);
+}
+// the New Year decorations, all in one group
+const FEST=new THREE.Group();scene.add(FEST);const BDAY=new THREE.Group();scene.add(BDAY);
+const FEST_LIGHTS=[],LIGHT_C=[0xff3b3b,0xffd23f,0x3fbf5a,0x3f8fe8,0xf06aa0];
+{const pine=mat(0x1f6a3a,{shininess:20}),o={parent:FEST};
+ cyl(.6,0,.35,3.7,.07,mat(0x6b4a2b),o);for(const [y0,y1,r] of [[.3,1.1,.62],[.85,1.55,.48],[1.35,2.0,.34]])cyl(.6,y0,y1,3.7,r,pine,{...o,r2:0,seg:14});
+ const star=sph(.6,2.07,3.7,.08,basic(0xffd23f),{...o,seg:8});star.scale.set(1,1,.4);
+ for(let i=0;i<26;i++){const a=i*2.4,h=.4+(i/26)*1.5,r=.6*(1-(h-.3)/1.8)+.04,b=sph(.6+Math.cos(a)*r,h,3.7+Math.sin(a)*r,.035,basic(LIGHT_C[i%5]),{...o,seg:8});FEST_LIGHTS.push(b);}
+ for(const [x,z,c,s] of [[.2,3.3,0xd8402f,.22],[1.0,3.4,0x2f6fd6,.18],[.6,4.05,0xf2c230,.2],[1.05,3.95,0x7a5ad8,.16]]){blk(x-s/2,x+s/2,0,s,z-s/2,z+s/2,mat(c),o);blk(x-s/2-.005,x+s/2+.005,s*.4,s*.55,z-s/2-.005,z+s/2+.005,mat(0xffffff),o);}
+ addCol(.05,1.15,3.15,4.25);
+ // garlands along the living room and Makar's room, just under the ceiling
+ for(const [x0,x1,z0,z1] of [[.15,3.5,.08,.08],[3.7,6.8,9.78,9.78],[3.7,6.8,14.12,14.12]])for(let i=0;i<=20;i++){const k=i/20,x=x0+(x1-x0)*k,z=z0+(z1-z0)*k;const b=sph(x,2.5-Math.sin(k*Math.PI*4)*.08,z,.03,basic(LIGHT_C[i%5]),{...o,seg:6});FEST_LIGHTS.push(b);}
+ // the snowman in the yard, and the big tree in town
+ const w=mat(0xf4f7fb);for(const [y,r] of [[.5,.5],[1.25,.36],[1.82,.25]])sph(12,y,24,r,w,{parent:YARD,seg:14});const nose=cyl(12,1.86,1.86,24.27,.04,mat(0xff7a1a),{parent:YARD,r2:0,seg:8});nose.rotation.x=Math.PI/2;nose.position.set(12,1.85,24.38);
+ for(const s of [-1,1])sph(12+s*.08,1.92,24.22,.025,basic(0x111111),{parent:YARD,seg:6});blk(11.8,12.2,2.02,2.3,23.8,24.2,mat(0x2a2a30),{parent:YARD});YCOL.push({x0:11.5,x1:12.5,z0:23.5,z1:24.5});
+ FEST.snowman=YARD.children.slice(-7);
+ const cT=new THREE.Group();cT.position.set(-12,0,20);CITY.add(cT);cyl(0,0,1.5,0,.4,mat(0x6b4a2b),{parent:cT});for(const [y0,y1,r] of [[1,5,3.2],[3.6,7.6,2.5],[6.2,10,1.7]])cyl(0,y0,y1,0,r,pine,{parent:cT,r2:0,seg:16});sph(0,10.3,0,.5,basic(0xffd23f),{parent:cT,seg:10});
+ for(let i=0;i<60;i++){const a=i*2.4,h=1.2+(i/60)*8.5,r=3.2*(1-(h-1)/9.4)+.15;FEST_LIGHTS.push(sph(Math.cos(a)*r,h,Math.sin(a)*r,.13,basic(LIGHT_C[i%5]),{parent:cT,seg:6}));}
+ CCOL.push({x0:-15.4,x1:-8.6,z0:16.6,z1:23.4});FEST.cityTree=cT;}
+// snow: a white cover on the ground outside, and flakes falling round you
+const SNOW_COVER=[[YARD,-60,80,14.6,60,.035],[CITY,-260,260,-260,260,.14],[RIVER,-110,110,-.2,8.6,.012]].map(([par,x0,x1,z0,z1,y])=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(x1-x0,z1-z0),new THREE.MeshPhongMaterial({color:0xf4f8ff,transparent:true,opacity:.55,shininess:40}));m.rotation.x=-Math.PI/2;m.position.set((x0+x1)/2,y,(z0+z1)/2);par.add(m);return m;});
+const FLAKES=(()=>{const n=900,p=new Float32Array(n*3);for(let i=0;i<n;i++){p[i*3]=(Math.random()-.5)*60;p[i*3+1]=Math.random()*30;p[i*3+2]=(Math.random()-.5)*60;}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));
+  const s=new THREE.Points(g,new THREE.PointsMaterial({color:0xffffff,size:.12,transparent:true,opacity:.9,depthWrite:false}));s.visible=false;scene.add(s);return s;})();
+// fireworks at New Year
+const FW={list:[],t:0,done:false};
+function firework(par,x,y,z){const c=LIGHT_C[(Math.random()*5)|0];for(let i=0;i<26;i++){const s=sph(x,y,z,.18,basic(c),{parent:par,seg:6}),a=Math.random()*6.28,b=Math.acos(2*Math.random()-1),v=6+Math.random()*4;s.v={x:Math.sin(b)*Math.cos(a)*v,y:Math.cos(b)*v,z:Math.sin(b)*Math.sin(a)*v};s.t=0;FW.list.push(s);}nz(.2,600,.6,0,.1);tone(180,.4,'sawtooth',.04,60);}
+// Makar's birthday: balloons, the banner, the cake
+const BDAY_CANDLES=[];
+{const o={parent:BDAY};for(const [x,z,c] of [[4.2,10.2,0xd8402f],[4.5,10.0,0x2f6fd6],[6.6,10.3,0xf2c230],[6.4,13.0,0x3fbf5a],[3.3,3.9,0xf06aa0],[2.9,.4,0x7a5ad8],[3.4,.5,0xff9f43]]){sph(x,2.1,z,.17,mat(c,{shininess:90}),{...o,seg:12}).scale.set(1,1.2,1);blk(x-.004,x+.004,.6,1.92,z-.004,z+.004,mat(0xffffff),o);}
+ const ban=new THREE.Mesh(new THREE.PlaneGeometry(2.4,.4),new THREE.MeshBasicMaterial({map:ctex(512,86,(g,w,h)=>{const L=['#d8402f','#f2c230','#3fbf5a','#2f6fd6','#f06aa0'];for(let i=0;i<12;i++){g.fillStyle=L[i%5];g.beginPath();g.moveTo(i*w/12,0);g.lineTo((i+1)*w/12,0);g.lineTo((i+.5)*w/12,26);g.fill();}g.fillStyle='#fff';g.fillRect(0,30,w,h-30);g.fillStyle='#d8402f';g.font='bold 34px Arial';g.textAlign='center';g.fillText('С ДНЁМ РОЖДЕНИЯ, МАКАР! 🎂',w/2,72);},false)}));
+ ban.position.set(5.25,2.35,9.8);BDAY.add(ban);const b2=ban.clone();b2.position.set(1.8,2.35,.08);BDAY.add(b2);
+ cyl(4.95,.76,.9,2.5,.16,mat(0xffffff),o);cyl(4.95,.9,1.0,2.5,.12,mat(0xf06aa0),o);cyl(4.95,1.0,1.003,2.5,.122,mat(0xd8402f),o);
+ for(let i=0;i<5;i++){const a=i*1.256,x=4.95+Math.cos(a)*.07,z=2.5+Math.sin(a)*.07;cyl(x,1.0,1.08,z,.008,mat(LIGHT_C[i]),o);const f=sph(x,1.095,z,.014,basic(0xffb21f),{...o,seg:6});f.scale.y=1.6;BDAY_CANDLES.push(f);}}
+const BDAY_LINES=['Чат, у меня сегодня день рождения! Ставьте лайки!','Сегодня мой день! Где мои подарки?','Мама обещала торт со свечками!','Чат, напишите «С днём рождения, Макар»!'];
+let bdaySayT=8,festT=0,calShown='';
+INTER.push({get x(){return MS.x;},get z(){return MS.z;},r:1.6,prio:1.3,on:()=>isBirthday()&&MS.lv==='flat'&&P.lv==='flat'&&!MS.away&&MS.state!=='sleep'&&MS.state!=='chase',label:()=>'Поздравить Макара с днём рождения 🎂',act:()=>{
+  if(state!=='play')return;[392,392,440,392,523,494,0,392,392,440,392,587,523].forEach((f,i)=>f&&tone(f,.32,'triangle',.08,0,i*.36));
+  talkAs('ВСЕ','С днём рождения тебя! С днём рождения, Макар!',{pitch:1.3,rate:1});setTimeout(()=>say('Спасибо! Чат, меня поздравил брат! Это лучший день рождения!',3.5),5200);
+  for(const f of BDAY_CANDLES)f.visible=false;setTimeout(()=>{for(const f of BDAY_CANDLES)f.visible=true;},9000);achieve('birthday');}});
+function updateFestive(dt,time){
+  const d=gameDate(),fest=festive(d),bd=isBirthday(d);FEST.visible=fest;if(FEST.cityTree)FEST.cityTree.visible=fest;for(const m of FEST.snowman||[])m.visible=fest;for(const m of SNOW_COVER)m.visible=fest;BDAY.visible=bd;
+  const t=dateText(d);if(t!==calShown){calShown=t;$('cal').textContent=(bd?'🎂 ':fest?'🎄 ':'📅 ')+t;}
+  if(fest&&(festT-=dt)<=0){festT=.45;for(const b of FEST_LIGHTS)b.material.color.setHex(LIGHT_C[(Math.random()*5)|0]);}
+  const out=P.lv==='yard'||P.lv==='city'||P.lv==='river';FLAKES.visible=fest&&out&&state!=='menu';if(FLAKES.visible){const a=FLAKES.geometry.attributes.position;for(let i=0;i<a.count;i++){let y=a.getY(i)-dt*1.6;if(y<0)y+=30;a.setY(i,y);a.setX(i,a.getX(i)+Math.sin(time+i)*dt*.2);}a.needsUpdate=true;FLAKES.position.set(camera.position.x,camera.position.y-12,camera.position.z);}
+  if(bd)for(const f of BDAY_CANDLES)f.scale.set(1+Math.sin(time*20+f.id)*.2,1.6,1);
+  if(bd&&MS.lv==='flat'&&P.lv==='flat'&&!MS.away&&MS.state!=='sleep'&&hyp(P.x-MS.x,P.z-MS.z)<6&&(bdaySayT-=dt)<=0&&subT<=0){bdaySayT=30+Math.random()*20;say(pick(BDAY_LINES),3.2);}
+  // New Year: fireworks from 23:55 on the 31st to 00:30 on the 1st
+  const ny=D.life?(d.getMonth()===11&&d.getDate()===31&&LIFE.min%1440>=23*60+55||d.getMonth()===0&&d.getDate()===1&&LIFE.min%1440<30):(d.getMonth()===0&&d.getDate()===1&&d.getHours()===0&&d.getMinutes()<30);
+  if(ny&&!FW.done&&state==='play'){FW.done=true;toast('🎆 С Новым годом! 🎄',6);[523,659,784,1046].forEach((f,i)=>tone(f,.3,'triangle',.08,0,i*.2));}
+  if(ny&&out&&(FW.t-=dt)<=0){FW.t=.7+Math.random();const par=P.lv==='yard'?YARD:P.lv==='city'?CITY:RIVER;firework(par,P.x+(Math.random()-.5)*60,30+Math.random()*20,P.z+(P.lv==='river'?50:(Math.random()-.5)*60));}
+  for(const s of FW.list){s.t+=dt;s.v.y-=4*dt;s.position.x+=s.v.x*dt;s.position.y+=s.v.y*dt;s.position.z+=s.v.z*dt;s.scale.setScalar(Math.max(.01,1-s.t/1.6));if(s.t>1.6)s.parent.remove(s);}FW.list=FW.list.filter(s=>s.t<=1.6);
+}
+function resetFestive(){FW.done=false;for(const s of FW.list)s.parent&&s.parent.remove(s);FW.list=[];bdaySayT=8;for(const f of BDAY_CANDLES)f.visible=true;}
 
 /* ---------- player ---------- */
 function updatePlayer(dt){
@@ -4525,19 +4940,20 @@ const SEATS={
   bed:{x:6.05,z:11.69,ax:6.15,az:11.69,face:-Math.PI/2,stand:true},
   sleep:{x:6.05,z:11.69,ax:6.15,az:11.69,face:-Math.PI/2,stand:true},   // at the foot of his bed, then he lies down   // at the foot of his bed, lifting it
   soup:{x:5.9,z:2.25,ax:5.9,az:2.95,face:-Math.PI/2},   // the chair facing the living-room TV
+  ps:{x:5.45,z:11.75,ax:6.1,az:11.7,face:.61},   // on the foot of his bed, playing the PS5
   tv:{x:2.95,z:1.85,ax:2.3,az:1.85,face:-Math.PI/2},   // on the living-room sofa, in front of the TV
   video:{x:5.45,z:11.75,ax:6.1,az:11.7,face:.61},   // on the foot of his bed, facing his own TV
   bath2:{x:1.21,z:5.9,ax:1.21,az:5.2,face:Math.PI,door:'bath2'},
   wc3:{x:6.42,z:4.8,ax:5.75,az:4.8,face:-Math.PI/2,door:'wc3'},
   bath1:{x:1.2,z:6.66,ax:1.25,az:7.42,face:0,door:'bath1'},
 };
-const SIT_TIME={sleep:[1e9,1e9],school:[1,1],stream:[28,42],poop:[14,22],soup:[15,22],pet:[7,10],bedcheck:[4,5],tv:[22,34],video:[18,30]};
+const SIT_TIME={sleep:[1e9,1e9],school:[1,1],stream:[28,42],poop:[14,22],soup:[15,22],pet:[7,10],bedcheck:[4,5],tv:[22,34],video:[18,30],ps:[40,60]};
 function startTask(t){
   MS.task=t;
   if(t==='patrol'){MS.patrolLeft=2+(Math.random()*2|0);startPatrol();return;}
   if(t==='walk'||t==='shop'||t==='swing'){goSeat();return;}
   if(t==='pet'&&GECKO.mode!=='terr'){say('А где моя ящерка?! Кто её взял?!',2.8);MS.aware=Math.max(MS.aware,.5);startTask('patrol');MS.task='patrol';return;}
-  MS.seatKey=t==='poop'?pick(['bath2','wc3','bath1']):t==='soup'?'soup':t==='tv'?'tv':t==='video'?'video':t==='pet'?'pet':t==='bedcheck'?'bed':'desk';goSeat();
+  MS.seatKey=t==='poop'?pick(['bath2','wc3','bath1']):t==='soup'?'soup':t==='tv'?'tv':t==='video'?'video':t==='ps'?'ps':t==='pet'?'pet':t==='bedcheck'?'bed':'desk';goSeat();
 }
 function goSeat(){if(MS.task==='walk'||MS.task==='shop'||MS.task==='swing'||MS.task==='school'){MS.state='goto';MS.path=buildPath(MS.x,MS.z,4.4,7.07);return;}   // out of the front door
   const s=SEATS[MS.seatKey];MS.state='goto';MS.path=buildPath(MS.x,MS.z,s.ax,s.az);}
@@ -4545,8 +4961,8 @@ function goSeat(){if(MS.task==='walk'||MS.task==='shop'||MS.task==='swing'||MS.t
 function swingAgain(){if(D.life||!P.items.scissors||MS.away||MS.task==='sleep'||MS.task==='school')return false;say(LINES.leave.swing,3);startTask('swing');return true;}
 function nextTask(){
   if(swingAgain())return;
-  if(MS.task!=='stream'){startTask('stream');return;}
-  const t=pick(['poop','soup','poop','soup','tv','video','tv','patrol','pet','bedcheck',...(BED.brew?['bedcheck','bedcheck']:[]),...(tPlay>40&&!D.life?['walk','shop','swing']:[])]);say(LINES.leave[t],3);startTask(t);
+  if(MS.task!=='stream'&&MS.task!=='ps'){const t=Math.random()<.55?'ps':'stream';if(t==='ps')say(LINES.leave.ps,3);startTask(t);return;}
+  const t=pick(['ps','ps','ps','poop','soup','poop','soup','tv','video','tv','patrol','pet','bedcheck',...(BED.brew?['bedcheck','bedcheck']:[]),...(tPlay>40&&!D.life?['walk','shop','swing']:[])]);say(LINES.leave[t],3);startTask(t);
 }
 function resumeTask(){if(MS.task!=='swing'&&swingAgain())return;if(MS.task==='patrol'){if(--MS.patrolLeft>0)startPatrol();else nextTask();}else goSeat();}
 function arrive(){if(MS.task==='walk'||MS.task==='shop'||MS.task==='swing'||MS.task==='school')leaveHome();else sitDown();}
@@ -4852,8 +5268,10 @@ function updateVac(dt,time){
    the jar; pick it up and carry it anywhere (even outside), put it down on the floor (R) and it wanders
    there, or put it back in its terrarium. */
 const TERR={x0:5.6,x1:5.83,z0:13.74,z1:14.02,y:.82};
+const LEOPARD=ctex(128,128,(g,w,h)=>{g.fillStyle='#f2c84b';g.fillRect(0,0,w,h);g.fillStyle='#f7dc8a';for(let i=0;i<6;i++)g.fillRect(0,i*22+14,w,6);let k=5;const r=()=>{k=(k*16807)%2147483647;return (k-1)/2147483646;};
+  for(let i=0;i<90;i++){g.fillStyle=r()<.5?'#2a1c10':'#4a321c';g.beginPath();g.ellipse(r()*w,r()*h,1.5+r()*3.5,1.5+r()*2.5,r()*3,0,7);g.fill();}g.fillStyle='rgba(255,240,220,.25)';g.fillRect(0,h*.75,w,h*.25);});
 function buildGecko(){
-  const g=new THREE.Group(),yel=mat(0xf2c84b,{shininess:30}),spot=mat(0x5a3a1c),dark=basic(0x111111);
+  const g=new THREE.Group(),yel=mat(0xffffff,{map:LEOPARD,shininess:45,specular:0x333333}),spot=mat(0x5a3a1c),dark=basic(0x111111);
   const body=sph(0,.03,0,.05,yel,{parent:g,seg:14});body.scale.set(.9,.55,1.6);
   const head=sph(0,.034,.095,.034,yel,{parent:g,seg:12});head.scale.set(1,.75,1.2);
   for(const s of [-1,1])sph(s*.024,.045,.11,.008,dark,{parent:g,seg:8});
@@ -4910,7 +5328,7 @@ function updateGecko(dt,time){
 }
 
 function updateWorld(dt,time){
-  {const home=MS.lv==='flat'&&MS.state==='sit'&&(state==='play'||state==='menu');setTV(livingTV,home&&(MS.task==='soup'||MS.task==='tv')||FAM.tv);if(!PS.st&&roomTV.on!=='gecko')setTV(roomTV,home&&(MS.task==='stream'||MS.task==='video'));
+  {const home=MS.lv==='flat'&&MS.state==='sit'&&(state==='play'||state==='menu');setTV(livingTV,home&&(MS.task==='soup'||MS.task==='tv')||FAM.tv);if(!PS.st&&roomTV.on!=='gecko'&&roomTV.on!=='rbx')setTV(roomTV,home&&(MS.task==='stream'||MS.task==='video'));
    if(TVS.some(t=>t.on)){tvT=(tvT||0)-dt;if(tvT<=0){tvT=.12;drawTV(time);}
      for(const tv of TVS)if(tv.on&&P.lv==='flat'){const v=clamp(1-hyp(tv.x-P.x,tv.z-P.z)/6,0,1);if(v>.05&&Math.random()<dt*2.5)tone(pick([523,587,659,784,880]),.12,'triangle',.03*v,0,0,panFor(tv.x,tv.z));}}}
   updateParents(dt,time);updateSisters(dt,time);updateGecko(dt,time);updateFlying(dt);updatePuffs(dt);updateExtras(dt,time);
@@ -4963,7 +5381,7 @@ function showMenu(){resetLab();state='menu';hush();$('sub').hidden=true;if(P.lv!
 function startPlay(){state='play';hush();overlay.hidden=true;showHUD(true);lock();}
 function begin(){initAudio();if(AC&&AC.state==='suspended')AC.resume();newGame();startPlay();toast(D.life?'Режим «Жизнь Макара». Сейчас понедельник, 7:30: Макар ещё спит. Посмотри расписание — 📅 или J.':D.parents?'Ты в комнате родителей. Мама и папа лежат на кровати и листают тиктоки. Когда они поднимают глаза, не попадайся им на глаза, а то позовут Макара и сами встанут тебя ловить!':'Ты в комнате родителей. Макар ведёт стрим в своей комнате. Найди ключи и кроссовки, выберись из квартиры, спустись на лифте и убеги со двора через калитку.',6);}
 function pause(){if(state!=='play')return;state='pause';hush();showPause();showHUD(false);}
-function showPause(){panel('Пауза','Макар тоже ждёт.',[['Продолжить',()=>{startPlay();}],...(D.life?[['Расписание 📅',()=>showSchedule(true),'ghost']]:[[timeLabel(),()=>{toggleTime();showPause();},'ghost']]),...(adminOpen()?[['Админ панель',()=>showAdmin(true),'ghost']]:[]),['Достижения 🏆',()=>showAchievements(showPause),'ghost'],['Заново',()=>begin(),'ghost'],['В меню',showMenu,'ghost']]);}
+function showPause(){panel('Пауза','Макар тоже ждёт.',[['Продолжить',()=>{startPlay();}],...(D.life?[['Расписание 📅',()=>showSchedule(true),'ghost']]:[[timeLabel(),()=>{toggleTime();showPause();},'ghost']]),...(adminOpen()?[['Админ панель',()=>showAdmin(true),'ghost']]:[]),['Достижения 🏆',()=>showAchievements(showPause),'ghost'],[gfxLabel(),()=>{GFX.hi=!GFX.hi;applyGfx();showPause();},'ghost'],['Заново',()=>begin(),'ghost'],['В меню',showMenu,'ghost']]);}
 let caughtBy=null;
 function caught(by){
   if(state!=='play'||ADMIN.god)return;state='caught';caughtT=0;caughtBy=by||null;sfx.caught();lives--;renderLives();
@@ -5057,7 +5475,7 @@ function phKey(c){
   if(phBusy)return;
   if(c==='✖'){closePhone();return;}
   if(c==='⌫'){phNum=phNum.slice(0,-1);renderPhone();return;}
-  if(c==='📞'){if(phNum==='005')gazonCall();else if(phNum==='007'&&P.items.mphone)bedCall();else if(D.life&&(phNum==='67'||phNum==='6767'))friendCall(FR.L[phNum==='67'?0:1]);else if(D.life&&phNum==='6767676767')taxiCall();else if(D.life&&phNum==='676767676767')makarCall();else if(phNum==='676767'&&P.items.mphone)ticketCall();else if(phNum==='676767'){const sc=$('phScreen');sc.appendChild(el('div','bub','Билеты продают только с телефона Макара 📵'));tone(480,.4,'sine',.1);}else if(phNum==='007'){const sc=$('phScreen');sc.appendChild(el('div','bub','Номер 007 отвечает только на звонки с телефона Макара 📵'));tone(480,.4,'sine',.1);}else{const sc=$('phScreen');sc.appendChild(el('div','bub',phNum?'Номер '+phNum+' не отвечает 📵':'Сначала набери номер'));tone(480,.4,'sine',.1);tone(480,.4,'sine',.1,0,.6);}return;}
+  if(c==='📞'){if(phNum==='005')gazonCall();else if(phNum==='007'&&P.items.mphone)bedCall();else if(D.life&&(phNum==='67'||phNum==='6767'))friendCall(FR.L[phNum==='67'?0:1]);else if(D.life&&phNum==='6767676767')taxiCall();else if(D.life&&phNum==='676767676767')makarCall();else if(phNum==='0677822')maskCall();else if(phNum==='676767'&&P.items.mphone)ticketCall();else if(phNum==='676767'){const sc=$('phScreen');sc.appendChild(el('div','bub','Билеты продают только с телефона Макара 📵'));tone(480,.4,'sine',.1);}else if(phNum==='007'){const sc=$('phScreen');sc.appendChild(el('div','bub','Номер 007 отвечает только на звонки с телефона Макара 📵'));tone(480,.4,'sine',.1);}else{const sc=$('phScreen');sc.appendChild(el('div','bub',phNum?'Номер '+phNum+' не отвечает 📵':'Сначала набери номер'));tone(480,.4,'sine',.1);tone(480,.4,'sine',.1,0,.6);}return;}
   if(phNum.length<12){phNum+=c;tone(700+(+c)*40,.08,'sine',.08);renderPhone();}
 }
 function phSay(text,me){const sc=$('phScreen');const b=el('div','bub'+(me?' me':''),text);sc.appendChild(b);sc.scrollTop=sc.scrollHeight;
@@ -5173,6 +5591,7 @@ const ENDINGS=[
   {id:'bread',title:'Ты хлеб купил?',hint:'В режиме «Жизнь Макара» Макар всё просит сходить за хлебом. Возьми 100 рублей с кухонного стола и иди в магазин «Продукты» рядом с его домом. Хлеба там не будет, зато на полке напротив лежат пыпаныши. Купи их и покажи Макару.'},
   {id:'forehead',title:'За лоб',hint:'Потрогай Егора или Матвея за лоб: в школе, у Матвея дома или у Егора. Он погонится за тобой, и когда догонит…'},
   {id:'gecko',title:'Ящерка-блогер',hint:'Возьми эублефара на руки и, пока Макар не сидит за компьютером, посади ящерку за его стол и включи стрим.'},
+  {id:'spidey',title:'Спайдермен',hint:'Набери на телефоне 0677822 и закажи маску Человека-паука. Надень её, подойди к окну и вылези на стену дома. Собери 6 паутинок и залезь на крышу.'},
 ];
 let gotEnd={};try{gotEnd=JSON.parse(localStorage.getItem('makar-endings')||'{}')||{};}catch(e){}
 const endCount=()=>ENDINGS.filter(e=>gotEnd[e.id]).length;
@@ -5188,7 +5607,7 @@ try{VIP.on=localStorage.getItem('makar-vip')===VIP.hash;}catch(e){}
 function leaveVip(){VIP.on=false;try{localStorage.removeItem('makar-vip');}catch(e){}renderMenuBtns();}
 const adminOpen=()=>VIP.on||endCount()===ENDINGS.length;
 function saveEndings(){try{localStorage.setItem('makar-endings',JSON.stringify(gotEnd));}catch(e){}renderMenuBtns();}
-function renderMenuBtns(){$('endBtn').textContent=`Концовки ${endCount()}/${ENDINGS.length}`;$('achBtn').textContent=`Достижения ${achCount()}/${ACHS.length} 🏆`;$('adminBtn').hidden=!adminOpen();$('vipBadge').hidden=!VIP.on;}
+function renderMenuBtns(){$('endBtn').textContent=`Концовки ${endCount()}/${ENDINGS.length}`;$('achBtn').textContent=`Достижения ${achCount()}/${ACHS.length} 🏆`;$('gfxBtn').textContent=gfxLabel();$('adminBtn').hidden=!adminOpen();$('vipBadge').hidden=!VIP.on;}
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
 function endingPanel(id,text){
   const wasOpen=adminOpen(),fresh=!gotEnd[id];gotEnd[id]=true;saveEndings();
@@ -5284,6 +5703,7 @@ addEventListener('keydown',e=>{
     if(/^Digit[1-7]$/.test(e.code))selectSlot(+e.code[5]-1);
     if(e.code==='KeyQ'||e.code==='KeyG')dropSel();
     if(e.code==='KeyR')geckoRelease(false);
+    if(e.code==='KeyV')maskEyes();if(e.code==='KeyK'&&MASK.st==='have')wearMask(!MASK.on);
     if(e.code==='KeyT')throwChips();
     if(e.code==='KeyO'){e.preventDefault();openPhone();}
     if(e.code==='KeyJ'&&D.life)showSchedule();
@@ -5328,6 +5748,9 @@ setDiff(diffKey);
 $('playBtn').addEventListener('click',begin);
 $('endBtn').addEventListener('click',()=>showEndings());
 $('achBtn').addEventListener('click',()=>showAchievements());
+$('cal').addEventListener('click',()=>{if(state==='play')showCalendar();});
+$('gfxBtn').addEventListener('click',()=>{GFX.hi=!GFX.hi;applyGfx();toast(GFX.hi?'Высокая графика: тени от всего ✨':'Обычная графика: быстрее на телефоне',2.5);});
+$('mvEyes').addEventListener('click',()=>maskEyes());$('mvOff').addEventListener('click',()=>wearMask(false));
 {const h=$('handBtn'),on=v=>e=>{e.preventDefault();ESC.touch=v;};h.addEventListener('pointerdown',on(true));for(const ev of ['pointerup','pointercancel','pointerleave'])h.addEventListener(ev,on(false));}
 // the splash: 3 seconds of the game's logo, 3 of who made it; a tap skips it
 {const sp=$('splash'),a=$('splash1'),b=$('splash2'),done=()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),700);};
@@ -5359,7 +5782,7 @@ function updateHUD(dt){
   else if(MS.state==='investigate'){s='Макар идёт на шум';}
   else if(LIFT.state==='coming'){s='Лифт: '+LIFT.floor+' этаж';}
   else if(MS.state==='sleep'&&MS.lv===P.lv){s='Макар спит 💤';}
-  else if(MS.state==='sit'&&MS.lv===P.lv){s={stream:'Макар ведёт стрим',tv:'Макар смотрит телевизор',video:'Макар смотрит видео',poop:'Макар какает',soup:'Макар ест суп',pet:'Макар гладит ящерку',bedcheck:'Макар смотрит под кроватью',school:'Макар на уроке'}[MS.task]||'Макар занят';}
+  else if(MS.state==='sit'&&MS.lv===P.lv){s={stream:'Макар ведёт стрим',ps:'Макар играет на PS5 в Роблокс с Егором',tv:'Макар смотрит телевизор',video:'Макар смотрит видео',poop:'Макар какает',soup:'Макар ест суп',pet:'Макар гладит ящерку',bedcheck:'Макар смотрит под кроватью',school:'Макар на уроке'}[MS.task]||'Макар занят';}
   else if(D.life&&MS.away&&MS.away.kind==='school')s=lifeNow().phase==='walk'?'Макар идёт из школы домой':'Макар в школе';
   else s=MS.lv===P.lv&&hyp(MS.x-P.x,MS.z-P.z)<5?'Макар где-то рядом':'Тихо…';
   if(P.borsch){const ph=schoolPhase();s='🍲 '+(ph==='lesson'||ph==='break'||ph==='before'?'Бурлит! Иди на урок: '+roomWhere(classRoom(ph)):'Бурлит! Уроки в будни с 8:30 до 13:30');}
@@ -5385,18 +5808,18 @@ function frame(now){
   else if(state==='carlson')updateCarlsonScene(dt);
   else if(state==='vacboom')updateVacScene(dt);
   else if(state==='haircut')updateHaircutScene(dt);
-  else if(state==='trip')updateTrip(dt);else if(state==='cut')updateCut(dt);
+  else if(state==='trip')updateTrip(dt);else if(state==='spidy')updateSpidy(dt);else if(state==='cut')updateCut(dt);
   else if(state==='win'){camera.position.x-=Math.sin(P.yaw)*dt*.8;camera.position.z-=Math.cos(P.yaw)*dt*.8;}
   updateWorld(dt,time);
   renderer.render(scene,camera);
   requestAnimationFrame(frame);
 }
-newGame();showMenu();applyTime();
+applyGfx();newGame();showMenu();applyTime();
 MS.x=1.6;MS.z=2.9;MS.face=Math.PI*.75;MS.state='look';MS.seat=null;MS.sitK=0;
 requestAnimationFrame(frame);
 // test hook: advance the simulation without rendering (used for automated checks)
-function tick(n,dt=1/30){for(let i=0;i<n;i++){if(state==='play'){tPlay+=dt;updatePlayer(dt);updateMakar(dt);updateFocus();}else if(state==='ending')updateEnding(dt);else if(state==='drive')updateDrive(dt);else if(state==='boom')updateBoom(dt);else if(state==='carlson')updateCarlsonScene(dt);else if(state==='vacboom')updateVacScene(dt);else if(state==='haircut')updateHaircutScene(dt);else if(state==='trip')updateTrip(dt);else if(state==='cut')updateCut(dt);else if(state==='anim'){updateAnim(dt);updateMakar(dt);}else break;updateWorld(dt,tPlay);}return state;}
-window.__game={RL,gazan67:()=>gazan67(),ESC,startEscape:()=>startEscape(),startWreck:()=>startWreck(),SP,MANTIS,ZL,achieve:id=>achieve(id),zalob:n=>zalob(n),pugerim:n=>pugerim(n),showAchievements:()=>showAchievements(),lookMantis:b=>lookMantis(b),PYP,RUB100,BREAD,buyPyp:()=>buyPyp(),FAM,buildPath:(a,b,c,d)=>buildPath(a,b,c,d),moveClear:(a,b,c,d,r)=>moveClear(a,b,c,d,r),PARENTS2:PARENTS,startTask:t=>startTask(t),aliceAnswer:q=>aliceAnswer(q),openApp:a=>openApp(a),openPhone:()=>openPhone(),PARKED,DRV2:DRV,setParked:(c,o)=>setParked(c,o),stealDrive:c=>driveToCity(c),parkFromCity:()=>parkFromCity(),MATVEY_DOOR,rideToMatvey:()=>rideToMatvey(),TRIP2:TRIP,LL,LAND,LIFT2:LIFT,stairsTo:f=>stairsTo(f),rideTo:f=>rideTo(f),liftPanel:(c)=>liftPanel(c),entrancePanel:f=>entrancePanel(f),PS,CARD,psBuy:()=>psBuy(),psPlay:()=>psPlay(),watchBurn:()=>watchBurn(),BF,startBurn:()=>startBurn(),burnReady:()=>burnReady(),classRoom2:()=>classRoom(schoolPhase()),HS,TECHN,pickUp:p=>pickUp(p),MV,MHM,matveyHome:()=>matveyHome(),repairEgor:()=>repairEgor(),HSMASH,EFAM,HPIECES,egorAtHome:()=>egorAtHome(),F,startFart,checkMix,classRoom:()=>classRoom(schoolPhase()),goLevel:(...a)=>goLevel(...a),FR,TRIP,SIS,PARENTS,sisPose,startTrip,MK,SWAP,SWAP_CLOTHES,swapLock,swapSit,LAB,WR,labNight,labTalk,startWreck,NPCS,EGOR,MATVEY,VANYA,TEACHER,MKN,SCH,schoolPhase:()=>schoolPhase(),showFloor:f=>showFloor(f),SCHOOL_SEATS,DRV,driveToCity:()=>driveToCity(),PARENTS_CAR,LIFE,lifeNow:()=>lifeNow(),showSchedule:()=>showSchedule(),NEWBED,showAdmin:(g)=>showAdmin(g),BED,PLAY,get CUT(){return CUT;},rideDown2:l=>rideDown(l),HC,cutSwing,PARENTS,SIS,TVS:()=>TVS,get CS(){return CS;},GECKO,SWINGS,get anim(){return ANIM;},CAR,rideDown,stealCar,get yardT(){return yardT;},P,MS,DOORS,DOOR,LIFT,ITEMS,VAC,ADMIN,TPL,SPAWNED,INV,PICKS,dropSel,selectSlot,get gotEnd(){return gotEnd;},get state(){return state;},interact,newGame,begin,tick,get focus(){return focus&&focus.label();}};
+function tick(n,dt=1/30){for(let i=0;i<n;i++){if(state==='play'){tPlay+=dt;updatePlayer(dt);updateMakar(dt);updateFocus();}else if(state==='ending')updateEnding(dt);else if(state==='drive')updateDrive(dt);else if(state==='boom')updateBoom(dt);else if(state==='carlson')updateCarlsonScene(dt);else if(state==='vacboom')updateVacScene(dt);else if(state==='haircut')updateHaircutScene(dt);else if(state==='trip')updateTrip(dt);else if(state==='spidy')updateSpidy(dt);else if(state==='cut')updateCut(dt);else if(state==='anim'){updateAnim(dt);updateMakar(dt);}else break;updateWorld(dt,tPlay);}return state;}
+window.__game={gameDate:()=>gameDate(),showCalendar:()=>showCalendar(),egorRips:()=>egorRips(),ANT,GWATER,WARD,CABLE,DUMP,UZ,egorGift:()=>egorGift(),showCredits:()=>showCredits(),SHD,renderer,scene,GFX,PSR,WATCH,TAPS,applyGfx:()=>applyGfx(),psRaceStart:()=>psRaceStart(),MASK,SPY,maskCall:()=>maskCall(),startSpidy:()=>startSpidy(),wearMask:o=>wearMask(o),RL,gazan67:()=>gazan67(),ESC,startEscape:()=>startEscape(),startWreck:()=>startWreck(),SP,MANTIS,ZL,achieve:id=>achieve(id),zalob:n=>zalob(n),pugerim:n=>pugerim(n),showAchievements:()=>showAchievements(),lookMantis:b=>lookMantis(b),PYP,RUB100,BREAD,buyPyp:()=>buyPyp(),FAM,buildPath:(a,b,c,d)=>buildPath(a,b,c,d),moveClear:(a,b,c,d,r)=>moveClear(a,b,c,d,r),PARENTS2:PARENTS,startTask:t=>startTask(t),aliceAnswer:q=>aliceAnswer(q),openApp:a=>openApp(a),openPhone:()=>openPhone(),PARKED,DRV2:DRV,setParked:(c,o)=>setParked(c,o),stealDrive:c=>driveToCity(c),parkFromCity:()=>parkFromCity(),MATVEY_DOOR,rideToMatvey:()=>rideToMatvey(),TRIP2:TRIP,LL,LAND,LIFT2:LIFT,stairsTo:f=>stairsTo(f),rideTo:f=>rideTo(f),liftPanel:(c)=>liftPanel(c),entrancePanel:f=>entrancePanel(f),PS,CARD,psBuy:()=>psBuy(),psPlay:()=>psPlay(),watchBurn:()=>watchBurn(),BF,startBurn:()=>startBurn(),burnReady:()=>burnReady(),classRoom2:()=>classRoom(schoolPhase()),HS,TECHN,pickUp:p=>pickUp(p),MV,MHM,matveyHome:()=>matveyHome(),repairEgor:()=>repairEgor(),HSMASH,EFAM,HPIECES,egorAtHome:()=>egorAtHome(),F,startFart,checkMix,classRoom:()=>classRoom(schoolPhase()),goLevel:(...a)=>goLevel(...a),FR,TRIP,SIS,PARENTS,sisPose,startTrip,MK,SWAP,SWAP_CLOTHES,swapLock,swapSit,LAB,WR,labNight,labTalk,startWreck,NPCS,EGOR,MATVEY,VANYA,TEACHER,MKN,SCH,schoolPhase:()=>schoolPhase(),showFloor:f=>showFloor(f),SCHOOL_SEATS,DRV,driveToCity:()=>driveToCity(),PARENTS_CAR,LIFE,lifeNow:()=>lifeNow(),showSchedule:()=>showSchedule(),NEWBED,showAdmin:(g)=>showAdmin(g),BED,PLAY,get CUT(){return CUT;},rideDown2:l=>rideDown(l),HC,cutSwing,PARENTS,SIS,TVS:()=>TVS,get CS(){return CS;},GECKO,SWINGS,get anim(){return ANIM;},CAR,rideDown,stealCar,get yardT(){return yardT;},P,MS,DOORS,DOOR,LIFT,ITEMS,VAC,ADMIN,TPL,SPAWNED,INV,PICKS,dropSel,selectSlot,get gotEnd(){return gotEnd;},get state(){return state;},interact,newGame,begin,tick,get focus(){return focus&&focus.label();}};
 })();
 </script>
 <script src="install.js" data-app="makar" data-name="Побег от Макара"></script>
